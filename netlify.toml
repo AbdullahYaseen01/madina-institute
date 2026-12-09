@@ -1,0 +1,16 @@
+# Netlify settings for the Madina Institute site (plain HTML, no build step)
+[build]
+  publish = "."
+  command = ""
+
+# Unknown links (e.g. /programs, /donate) open the home page instead of a 404
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
