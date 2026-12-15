@@ -364,24 +364,7 @@ h3 { font-size: var(--h3); line-height: 1.25; }
 .amount { font-family: var(--font-heading); font-size: clamp(36px, 5vw, 56px); color: var(--navy); line-height: 1; margin: 8px 0; }
 .bar { height: 12px; background: var(--track); border-radius: var(--radius-pill); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--blue); border-radius: inherit; }
-.life-band {
-  background:
-    linear-gradient(180deg, rgba(242,247,253,.9) 0%, rgba(242,247,253,.55) 34%, rgba(242,247,253,.48) 100%),
-    url("/images/community.jpg") center 42% / cover no-repeat;
-}
-.campaign-band {
-  background:
-    linear-gradient(155deg, rgba(9,33,69,.74), rgba(7,24,51,.66)),
-    url("/images/outdoor-sign.png") center 42% / cover no-repeat;
-}
-.quote-band { text-align: center;
-  background:
-    radial-gradient(ellipse at center, rgba(242,247,253,.94) 0%, rgba(242,247,253,.84) 52%, rgba(242,247,253,.68) 100%),
-    url("/images/gathering.jpg") center 62% / cover no-repeat;
-}
-.quote-band .bismillah,
-.quote-band blockquote,
-.quote-band figcaption { text-shadow: 0 1px 12px rgba(242,247,253,.9); }
+.quote-band { text-align: center; }
 .quote-band blockquote { font-family: var(--font-heading); font-size: clamp(26px, 3vw, 36px); color: var(--text-heading); line-height: 1.35; }
 .quote-band figcaption { margin-top: 16px; font-weight: 600; }
 

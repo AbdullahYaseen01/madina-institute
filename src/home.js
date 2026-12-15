@@ -58,7 +58,7 @@ export function renderHome(state) {
       <div class="program-grid four">${programs.map(programCard).join("")}</div>
     </div>
   </section>
-  <section class="section life-band">
+  <section class="section">
     <div class="wrap split">
       <div>
         <p class="eyebrow">${star()} Care</p>
@@ -74,7 +74,7 @@ export function renderHome(state) {
       </div>
     </div>
   </section>
-  <section class="section bg-navy pattern campaign-band" aria-labelledby="campaign-heading">
+  <section class="section bg-navy pattern" aria-labelledby="campaign-heading">
     <div class="wrap campaign">
       <div>
         <p class="eyebrow">${star()} Give</p>
