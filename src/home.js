@@ -124,8 +124,8 @@ export function programCard(program) {
 const SERVICE_PHOTOS = {
   "food-bank": { src: "/images/food-bank.jpg", fit: "poster" },
   "nikah-marriage": { src: "/images/community.jpg", fit: "cover" },
-  counselling: { src: "/images/community.jpg", fit: "cover" },
-  "new-muslim-support": { src: "/images/gathering.jpg", fit: "cover" },
+  counselling: { src: "/images/kahf.jpg", fit: "poster" },
+  "new-muslim-support": { src: "/images/seerah.jpg", fit: "poster" },
   "facility-rentals": { src: "/images/outdoor-sign.png", fit: "cover" },
   "mosque-tours": { src: "/images/gathering.jpg", fit: "hall" },
 };

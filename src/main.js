@@ -171,7 +171,7 @@ function startHero() {
       button.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
       button.innerHTML = icon(paused ? "play" : "pause");
     }
-    if (!paused) heroTimer = window.setInterval(() => show(index + 1), 7000);
+    if (!paused) heroTimer = window.setInterval(() => show(index + 1), 4500);
   };
   document.querySelector("[data-hero=prev]")?.addEventListener("click", () => show(index - 1));
   document.querySelector("[data-hero=next]")?.addEventListener("click", () => show(index + 1));
