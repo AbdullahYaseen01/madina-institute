@@ -449,7 +449,7 @@ h3 { font-size: var(--h3); line-height: 1.25; }
 
 .site-footer {
   position: relative; isolation: isolate; overflow: hidden;
-  background: var(--navy); color: rgba(255,255,255,.9); padding: 84px 0 56px;
+  background: #0b3a78; color: rgba(255,255,255,.9); padding: 84px 0 56px;
 }
 .site-footer::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
