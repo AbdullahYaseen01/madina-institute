@@ -1,5 +1,5 @@
 export const seed = {
-  version: 5,
+  version: 6,
   settings: {
     siteName: "Madina Institute",
     tagline: "Compassion. Education. Illumination.",
@@ -69,15 +69,15 @@ export const seed = {
       secondary: { label: "Apply", href: "/apply" },
     },
     {
-      id: "prayer",
-      kind: "prayer",
-      eyebrow: "Oakville, Ontario",
-      title: "Prayer times for today",
-      lead: "Today's prayer times for the Oakville centre.",
+      id: "centre",
+      kind: "copy",
+      eyebrow: "Our centre",
+      title: "Welcome to Madina Institute",
+      lead: "A masjid for worship, learning and service at 520 Speers Road, Oakville.",
       image: "/images/outdoor-sign.png",
       alt: "The outdoor Madina Institute and Masjid sign at the Oakville centre.",
-      primary: { label: "Full schedule", href: "/prayer-times" },
-      secondary: { label: "Plan your visit", href: "/location" },
+      primary: { label: "Plan your visit", href: "/location" },
+      secondary: { label: "About us", href: "/about" },
     },
     {
       id: "prayer-times",
