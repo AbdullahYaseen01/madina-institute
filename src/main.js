@@ -117,16 +117,6 @@ function paintPrayer(state) {
     paintPrayer(getState());
     document.querySelector("[data-prayer-toggle]")?.focus();
   });
-  paintHeroTimes(state, times);
-}
-
-function paintHeroTimes(state, times) {
-  const box = document.querySelector("[data-hero-times]");
-  if (!box) return;
-  const active = document.querySelector(".hero-copy:not([hidden]) [data-hero-times]") || box;
-  if (!active.childElementCount) {
-    active.innerHTML = PRAYERS.map((name) => `<div class="hero-time" data-hero-prayer="${name}"><span>${PRAYER_LABELS[name]}</span><strong>${formatTime(times[name])}</strong></div>`).join("");
-  }
 }
 
 function startClock() {
@@ -163,11 +153,6 @@ function startHero() {
       copy.hidden = Number(copy.dataset.copy) !== index;
     });
     document.querySelectorAll("[data-hero-dot]").forEach((dot) => dot.classList.toggle("is-on", Number(dot.dataset.heroDot) === index));
-    const hideWidget = document.querySelector(".hero-copy:not([hidden])")?.hasAttribute("data-hide-widget");
-    document.querySelector(".hero-block")?.classList.toggle("is-widget-off", Boolean(hideWidget));
-    const slot = document.querySelector(".prayer-slot");
-    if (slot) slot.hidden = Boolean(hideWidget);
-    paintPrayer(getState());
   };
   const sync = () => {
     clearInterval(heroTimer);

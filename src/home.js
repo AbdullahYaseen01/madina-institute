@@ -15,12 +15,12 @@ export function renderHome(state) {
     </div>`).join("")}
     <div class="wrap hero-inner">
       <div class="hero-stage">
-        ${state.banners.map((banner, index) => `<div class="hero-copy" data-copy="${index}" ${banner.hideWidget ? "data-hide-widget" : ""} ${index === 0 ? "" : "hidden"}>
+        ${state.banners.map((banner, index) => `<div class="hero-copy${banner.kind === "prayer" ? " is-prayer" : ""}" data-copy="${index}" ${index === 0 ? "" : "hidden"}>
           <div class="hero-copy-text">
             <p class="eyebrow">${star()} ${esc(banner.eyebrow)}</p>
             <h1>${esc(banner.title)}</h1>
             <p class="lead">${esc(banner.lead)}</p>
-            ${banner.kind === "prayer" ? `<div class="hero-times" data-hero-times></div>` : ""}
+            ${banner.kind === "prayer" ? `<div class="hero-prayer-banner"><aside class="prayer-card" id="prayer-card" aria-labelledby="prayer-heading"></aside></div>` : ""}
             <div class="hero-actions">
               <a class="btn btn-white" href="${esc(banner.primary.href)}">${esc(banner.primary.label)}</a>
               <a class="btn btn-white-outline" href="${esc(banner.secondary.href)}">${esc(banner.secondary.label)}</a>
@@ -37,9 +37,7 @@ export function renderHome(state) {
       </div>
     </div>
   </section>
-  <div class="wrap prayer-slot">
-    <aside class="prayer-card" id="prayer-card" aria-labelledby="prayer-heading"></aside>
-  </div></div>
+</div>
   <section class="section bg-mist pattern quote-band">
     <div class="wrap">
       <nav class="quick-links" aria-label="Quick links">

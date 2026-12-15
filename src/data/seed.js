@@ -1,5 +1,5 @@
 export const seed = {
-  version: 6,
+  version: 7,
   settings: {
     siteName: "Madina Institute",
     tagline: "Compassion. Education. Illumination.",
@@ -47,6 +47,16 @@ export const seed = {
   },
   banners: [
     {
+      id: "prayer-times",
+      kind: "prayer",
+      eyebrow: "Prayer times",
+      title: "Today's salah in Oakville",
+      lead: "Fajr, Dhuhr, Asr, Maghrib and Isha for the Oakville centre.",
+      vector: "prayer",
+      primary: { label: "Full schedule", href: "/prayer-times" },
+      secondary: { label: "Plan your visit", href: "/location" },
+    },
+    {
       id: "belong",
       kind: "copy",
       eyebrow: "Worship together",
@@ -79,18 +89,8 @@ export const seed = {
       primary: { label: "Plan your visit", href: "/location" },
       secondary: { label: "About us", href: "/about" },
     },
-    {
-      id: "prayer-times",
-      kind: "prayer",
-      hideWidget: true,
-      eyebrow: "Prayer times",
-      title: "Today's salah in Oakville",
-      lead: "Fajr, Dhuhr, Asr, Maghrib and Isha for the Oakville centre.",
-      vector: "prayer",
-      primary: { label: "Full schedule", href: "/prayer-times" },
-      secondary: { label: "Plan your visit", href: "/location" },
-    },
   ],
+
   programs: [
     {
       slug: "sunday-school",
