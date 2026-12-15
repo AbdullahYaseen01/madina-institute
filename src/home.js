@@ -40,16 +40,14 @@ export function renderHome(state) {
   <div class="wrap prayer-slot">
     <aside class="prayer-card" id="prayer-card" aria-labelledby="prayer-heading"></aside>
   </div></div>
-  <div class="wrap">
-    <nav class="quick-links" aria-label="Quick links">
-      <a href="/programs">${mark("learn")}<span><h2>Learn</h2><p>Educational programs<br>for all ages</p></span></a>
-      <a href="/events">${mark("people")}<span><h2>Participate</h2><p>Join events and<br>community activities</p></span></a>
-      <a href="/donate">${mark("give")}<span><h2>Give</h2><p>Support our programs<br>and community services</p></span></a>
-      <a href="/volunteer">${mark("volunteer")}<span><h2>Volunteer</h2><p>Make a difference<br>in our community</p></span></a>
-    </nav>
-  </div>
   <section class="section bg-mist pattern quote-band">
     <div class="wrap">
+      <nav class="quick-links" aria-label="Quick links">
+        <a href="/programs">${mark("learn")}<span><h2>Learn</h2><p>Educational programs<br>for all ages</p></span></a>
+        <a href="/events">${mark("people")}<span><h2>Participate</h2><p>Join events and<br>community activities</p></span></a>
+        <a href="/donate">${mark("give")}<span><h2>Give</h2><p>Support our programs<br>and community services</p></span></a>
+        <a href="/volunteer">${mark("volunteer")}<span><h2>Volunteer</h2><p>Make a difference<br>in our community</p></span></a>
+      </nav>
       <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
       <figure>
         <blockquote>“${esc(state.quote.text)}”</blockquote>

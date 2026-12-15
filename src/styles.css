@@ -443,7 +443,9 @@ h3 { font-size: var(--h3); line-height: 1.25; }
 .amount { font-family: var(--font-heading); font-size: clamp(36px, 5vw, 56px); color: var(--navy); line-height: 1; margin: 8px 0; }
 .bar { height: 12px; background: var(--track); border-radius: var(--radius-pill); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--blue); border-radius: inherit; }
-.quote-band { text-align: center; }
+.section.quote-band { text-align: center; padding-top: 24px; }
+.quote-band .quick-links { text-align: start; }
+.quote-band .bismillah { margin-top: 40px; }
 .quote-band blockquote { font-family: var(--font-heading); font-size: clamp(26px, 3vw, 36px); color: var(--text-heading); line-height: 1.35; }
 .quote-band figcaption { margin-top: 16px; font-weight: 600; }
 
@@ -629,6 +631,8 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 10
 .prayer-slot { position: relative; z-index: 2; margin-top: 20px; }
 @media (min-width: 640px) {
   .wrap { width: min(var(--max), calc(100% - 48px)); }
+  .section.quote-band { padding-top: 28px; }
+  .quote-band .bismillah { margin-top: 48px; }
   .quick-links { grid-template-columns: 1fr 1fr; }
   .quick-links a + a { border-top: 0; }
   .quick-links a:nth-child(even) { border-left: 1px solid #e6e7ea; }
@@ -669,6 +673,8 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 10
     position: absolute; z-index: 3; top: 64px; width: 380px; margin: 0;
     right: max(3.5%, calc((100% - 1440px) / 2));
   }
+  .section.quote-band { padding-top: 0; }
+  .quote-band .bismillah { margin-top: 72px; }
   .quick-links { grid-template-columns: repeat(4, 1fr); margin-top: -56px; padding: 20px 8px; border-radius: 17px; min-height: 95px; align-items: center; }
   .quick-links a { justify-content: center; gap: 17px; min-height: 54px; padding: 0 12px; border: 0; }
   .quick-links .ql-mark { width: 57px; height: 53px; }
