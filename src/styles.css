@@ -403,8 +403,18 @@ summary { cursor: pointer; font-weight: 700; color: var(--text-heading); min-hei
 .month-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .month-table th, .month-table td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
 .month-table th { color: var(--text-heading); }
-.admin-banner { background: var(--warning); color: #fff; }
-.admin-banner p { margin: 0; padding: 10px 0; font-weight: 700; }
+.cms-stage {
+  min-height: calc(100dvh - var(--header));
+  background:
+    linear-gradient(165deg, rgba(9,33,69,.84) 0%, rgba(24,87,167,.48) 46%, rgba(9,33,69,.8) 100%),
+    url("/images/gathering.jpg") center 42% / cover no-repeat;
+}
+.cms-stage .section { background: transparent; }
+.cms-stage .card,
+.cms-stage .cms-side { background: rgba(255,255,255,.96); }
+@media (min-width: 1024px) {
+  .cms-stage { background-attachment: fixed; }
+}
 .admin { display: grid; gap: 24px; align-items: start; }
 .cms-side { background: var(--white); border-radius: 20px; box-shadow: var(--shadow-card); padding: 18px; display: grid; gap: 16px; }
 .cms-group { display: grid; gap: 4px; }

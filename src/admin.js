@@ -31,29 +31,27 @@ export function renderAdmin(path, state) {
   if (!demoEntered()) return pinGate();
   const section = path.split("/")[2] || "overview";
   const formSlug = path.split("/")[3];
-  return `<div class="admin-banner"><div class="wrap"><p>CMS is open in this browser tab. Changes stay on this device and are not published to the live site.</p></div></div>
-  <section class="section"><div class="wrap admin">
+  return `<div class="cms-stage"><section class="section"><div class="wrap admin">
     <aside class="cms-side">
       <p class="eyebrow">Madina CMS</p>
       <nav aria-label="CMS sections">${GROUPS.map(([name, links]) => `<div class="cms-group"><h2>${name}</h2>${links.map(([id, label]) => `<a href="/admin/${id}" ${section === id ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</div>`).join("")}</nav>
       <button class="btn btn-outline" type="button" id="reset-demo">Reset demo data</button>
     </aside>
     <div class="cms-main">${body(section, state, formSlug)}</div>
-  </div></section>`;
+  </div></section></div>`;
 }
 
 function pinGate() {
   const boxes = [1, 2, 3, 4].map((n) => `<input class="pin-box" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="PIN digit ${n}" required>`).join("");
-  return `<section class="section"><div class="wrap pin-wrap">
+  return `<div class="cms-stage"><section class="section"><div class="wrap pin-wrap">
     <form class="card pin-card" id="pin-form">
       <p class="eyebrow">Madina CMS</p>
       <h1>Enter the 4-digit PIN</h1>
-      <p>The CMS stays locked until the PIN is entered. Share the link and the PIN only with people who should edit the demo.</p>
       <div class="pin-boxes">${boxes}</div>
       <p class="err" id="pin-error" hidden>That PIN is not correct.</p>
       <button class="btn" type="submit">Open CMS</button>
     </form>
-  </div></section>`;
+  </div></section></div>`;
 }
 
 function body(section, state, formSlug) {
@@ -224,10 +222,12 @@ export function bindAdmin(root) {
   const pinForm = root.querySelector("#pin-form");
   if (pinForm) {
     const boxes = [...pinForm.querySelectorAll(".pin-box")];
+    const ready = () => boxes.every((input) => /^\d$/.test(input.value));
     boxes.forEach((input, index) => {
       input.addEventListener("input", () => {
         input.value = input.value.replace(/\D/g, "").slice(-1);
         if (input.value && boxes[index + 1]) boxes[index + 1].focus();
+        if (ready()) pinForm.requestSubmit();
       });
       input.addEventListener("keydown", (event) => {
         if (event.key === "Backspace" && !input.value && boxes[index - 1]) boxes[index - 1].focus();
@@ -238,6 +238,7 @@ export function bindAdmin(root) {
         event.preventDefault();
         [...text].forEach((char, i) => { if (boxes[i]) boxes[i].value = char; });
         boxes[Math.min(text.length, boxes.length) - 1].focus();
+        if (ready()) pinForm.requestSubmit();
       });
     });
     pinForm.addEventListener("submit", (event) => {
