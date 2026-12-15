@@ -104,8 +104,7 @@ function footer(settings) {
       <p><a href="tel:${esc(settings.phoneTel)}">${esc(settings.phone)}</a></p>
       <p style="margin-top:12px"><a class="btn btn-white-outline btn-small" href="${safeHref(settings.whatsapp)}" target="_blank" rel="noopener noreferrer">${icon("whatsapp")} WhatsApp</a></p>
     </div>
-  </div>
-  <div class="basebar"><div class="wrap basebar-inner"><p>© ${new Date().getFullYear()} Madina Institute</p><a href="/admin">Open CMS</a><button type="button" id="to-top">Back to top</button></div></div>`;
+  </div>`;
 }
 
 let detachChrome = () => {};
@@ -139,10 +138,6 @@ export function bindChrome() {
       button.setAttribute("aria-expanded", String(!open));
       button.parentElement.classList.toggle("is-open", !open);
     });
-  });
-  document.getElementById("to-top")?.addEventListener("click", () => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   });
 }
 
