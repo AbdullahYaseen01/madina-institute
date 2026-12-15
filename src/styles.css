@@ -225,7 +225,11 @@ h3 { font-size: var(--h3); line-height: 1.25; }
 .prayer-count { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 16px; }
 .prayer-count span { font-weight: 700; }
 .prayer-count strong { font-family: var(--font-heading); font-size: clamp(36px, 6vw, 48px); letter-spacing: -.03em; line-height: 1; }
-.prayer-body { padding: 16px; background: linear-gradient(var(--white), var(--mist)); }
+.prayer-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .32s ease; }
+.prayer-fold.is-collapsed { grid-template-rows: 0fr; }
+.prayer-fold > div { overflow: hidden; min-height: 0; }
+.prayer-body { padding: 16px 16px 4px; background: linear-gradient(var(--white), var(--mist)); }
+.prayer-sunrise { margin: 12px 0 0; text-align: center; font-size: 15px; font-weight: 600; color: var(--text-body); }
 .prayer-pills { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
 .pill {
   border-radius: 14px; background: var(--tint); text-align: center; padding: 10px 4px; min-height: 72px;
@@ -235,9 +239,21 @@ h3 { font-size: var(--h3); line-height: 1.25; }
 .pill strong { display: block; font-size: 14px; color: var(--navy); }
 .pill.is-next { background: var(--navy); }
 .pill.is-next span, .pill.is-next strong, .pill.is-next small { color: var(--white); }
-.prayer-extra { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
-.prayer-actions { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
-.prayer-actions button { background: none; border: 0; color: var(--text-link); font-weight: 700; min-height: 44px; padding: 0; }
+.prayer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 16px; background: linear-gradient(var(--white), var(--mist)); }
+.prayer-toggle, .prayer-schedule {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 16px; border-radius: var(--radius-pill);
+  font-weight: 700; font-size: 15px; text-decoration: none; text-align: center;
+}
+.prayer-toggle {
+  border: 0; background: var(--navy); color: var(--white);
+  box-shadow: 0 8px 18px rgba(9,33,69,.16);
+}
+.prayer-toggle:hover { background: #134785; }
+.prayer-toggle .icon { width: 18px; height: 18px; transition: transform .25s ease; }
+.prayer-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.prayer-schedule { border: 1.5px solid var(--line); background: var(--white); color: var(--blue); }
+.prayer-schedule:hover { border-color: var(--blue); background: var(--tint); }
 
 .quick-links {
   display: grid; gap: 8px; background: var(--white); border-radius: var(--radius-lg);

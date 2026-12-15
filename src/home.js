@@ -80,7 +80,6 @@ export function renderHome(state) {
         <p class="eyebrow">${star()} Give</p>
         <h2 id="campaign-heading">${esc(state.campaign.title)}</h2>
         <p class="lead">${esc(state.campaign.summary)}</p>
-        <p class="note">Sample figures from the current website and the handoff: property value ${cad(math.property)}, paid ${cad(math.paid)}. Confirm them before they are treated as a financial claim.</p>
       </div>
       <div class="progress-card">
         <h3>Amount remaining</h3>

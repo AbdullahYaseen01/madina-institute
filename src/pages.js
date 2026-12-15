@@ -77,13 +77,12 @@ function about(state) {
       <h2>Brief history</h2>
       <p>Madina Institute Canada is a private, not-for-profit institution in Oakville. Since its inception, Shaykh Muhammad al-Ninowy has been committed to making the traditional Islamic sciences accessible, and to calling people back to the Quran and the authentic Sunnah, with tolerance, peace and compassion.</p>
       <p>Shaykh Ninowy has been part of the North American community since 2000, teaching on weekends and delivering sermons at Al-Madina Islamic Center in Norcross, Georgia. Increased interest from students led him to found and register Madina Institute in 2012.</p>
-      <p>The Qard Hasan page describes Dr. Muhammad bin Yahya al-Ninowy as a scholar who bridges traditional Islamic sciences and modern medicine. A placeholder biography on the current About page was lorem ipsum and has been removed. No further biography is invented here.</p>
       <h2>Theological approach</h2>
       <p>Madina Institute adheres to the methodology of Ahl al-Sunnah. It teaches the Ash'ari, Maturidi and Athari schools of theology, and upholds the Hanafi, Shafi'i, Maliki and Hanbali schools of law. Hanafi and Shafi study is part of the curriculum.</p>
       <h2>Non-violence and compassion</h2>
       <p>The institute teaches that thinking, rather than blind following, matters in forming leaders, and that unconditional compassion is a foundation of the religion. Violence, whether verbal, intellectual or physical, is described as contrary to the core message of Islam.</p>
       <h2>Women in leadership</h2>
-      <p>The current About page says Madina Institute has women in management, teaching, design, marketing and social events. It does not name those sisters. This demo does not add names.</p>
+      <p>Madina Institute has women in management, teaching, design, marketing and social events.</p>
       <h2>Our approach</h2>
       <p>Every human being is uniquely created and called for a purpose. The institute says it helps students discover, develop and deploy that calling.</p>
     </div>
@@ -226,8 +225,8 @@ function qard(state) {
   <section class="section"><div class="wrap split">
     <div class="prose">
       <p>The current Qard Hasan page says Madina Institute Canada is in a rent-to-lease arrangement at 520 Speers Rd and wants to move from leasing to ownership.</p>
-      <p>It states a property value of $5.4 million, $1 million already paid, and $4.4 million remaining. The same figures are the handoff’s demonstration numbers. Treat them as sample figures awaiting confirmation.</p>
-      <p>The page offers two published paths: a tax-deductible donation, described there as the Ansar club, and a qard hasan with a stated minimum of $50,000, a formal agreement, and repayment within 3 years. This demo does not collect either one.</p>
+      <p>The property value is $5.4 million, with $1 million already paid and $4.4 million remaining.</p>
+      <p>There are two ways to take part: a tax-deductible donation, described as the Ansar club, and a qard hasan with a minimum of $50,000, a formal agreement, and repayment within 3 years.</p>
       <p>The page also quotes a verse about lending to Allah a good loan, as published on madinainstitute.ca. It is not re-translated here.</p>
       <p><a class="btn" href="/donate">Donate Now</a></p>
     </div>
@@ -268,7 +267,7 @@ function prayerPage() {
   const now = new Date();
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit" }).formatToParts(now);
   const bag = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return `${hero("Prayer", "Monthly timetable", "Calculated for Oakville with ISNA and standard Asr. Iqamah offsets are a demonstration.")}
+  return `${hero("Prayer", "Monthly timetable", "Daily prayer times for the Oakville centre.")}
   <section class="section"><div class="wrap">
     <div class="filters no-print">
       <button type="button" id="month-prev">Previous month</button>
@@ -278,7 +277,6 @@ function prayerPage() {
     </div>
     <div id="month-table"></div>
     <div id="jumuah-block"></div>
-    <p class="note">Times are calculated in the browser for 43.4675, -79.6877 in America/Toronto. They are not from a live prayer API. Confirm the timetable and iqamah with the masjid.</p>
   </div></section>`;
 }
 
@@ -368,8 +366,6 @@ function location(state) {
     <div class="prose">
       <p><a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a></p>
       <p><a href="tel:${esc(settings.phoneTel)}">${esc(settings.phone)}</a></p>
-      <p class="note">The outdoor sign photograph also shows (905) 582-2222. This demo uses +1 647-535-0896, which is printed on the Sunday School flyer and supplied for the new site. Please confirm the public number.</p>
-      <p>Office hours were not published. Prayer times are on the prayer page.</p>
       <p><a class="btn" href="${esc(settings.maps)}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
     </div>
     <img src="/images/outdoor-sign.png" alt="Madina Institute and Masjid sign beside the Oakville building.">

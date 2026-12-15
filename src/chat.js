@@ -65,7 +65,7 @@ function documents(state) {
     { title: "Contact", href: "/contact", blurb: `Email ${state.settings.email} or call ${state.settings.phone}.`, hay: "contact email phone call" },
     { title: "Donate", href: "/donate", blurb: "The donate page is a demonstration. No payment is taken in this preview.", hay: "donate donation give charity money" },
     { title: "Qard-e-Hasana", href: "/qard-hasana", blurb: state.campaign.summary, hay: "qard hasana campaign property loan masjid" },
-    { title: "Prayer times", href: "/prayer-times", blurb: "Prayer times are calculated for Oakville with the ISNA method. Confirm iqamah with the masjid.", hay: "prayer salah fajr dhuhr asr maghrib isha time" },
+    { title: "Prayer times", href: "/prayer-times", blurb: "Prayer times are calculated for Oakville.", hay: "prayer salah fajr dhuhr asr maghrib isha time" },
     { title: "Ramadan 2027", href: "/ramadan-2027", blurb: "The Ramadan 2027 hub is ready. Dates, imams and videos are still to be announced.", hay: "ramadan iftar taraweeh 2027" },
     { title: "Volunteer", href: "/volunteer", blurb: "Volunteering supports events, education and the food bank. The form on this demo does not send an application.", hay: "volunteer help serve" },
   ];

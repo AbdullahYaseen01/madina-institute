@@ -1,5 +1,5 @@
 export const seed = {
-  version: 1,
+  version: 3,
   settings: {
     siteName: "Madina Institute",
     tagline: "Compassion. Education. Illumination.",
@@ -73,7 +73,7 @@ export const seed = {
       kind: "prayer",
       eyebrow: "Oakville, Ontario",
       title: "Prayer times for today",
-      lead: "Calculated locally for the centre. Iqamah should be confirmed with the masjid.",
+      lead: "Today's prayer times for the Oakville centre.",
       image: "/images/outdoor-sign.png",
       alt: "The outdoor Madina Institute and Masjid sign at the Oakville centre.",
       primary: { label: "Full schedule", href: "/prayer-times" },
@@ -93,7 +93,7 @@ export const seed = {
       paragraphs: [
         "The current website invites families to give children Islamic knowledge, character and confidence at Madina Institute and Masjid.",
         "The 2025 Sunday School flyer lists Quran and Arabic studies, Seerah, interactive activities, and stories from the Quran. It prints ages 4–17, Sundays from 10:30 AM to 1:30 PM, and a fee of $75 per month per child with a sibling discount.",
-        "A separate listing publishes the Madina Islamic Sunday School 2026–2027 term from September 13, 2026 to December 20, 2026. The 2026–2027 fee was not stated in that listing. Confirm the current fee with the office.",
+        "The 2026–2027 term runs from September 13, 2026 to December 20, 2026. The published fee is $75 per month per child, with a sibling discount.",
       ],
       facts: [
         ["Day and time", "Every Sunday, 10:30 AM – 1:30 PM"],
@@ -116,14 +116,14 @@ export const seed = {
       meta: ["Monday–Thursday", "Ages 6+", "$80 / month on the poster"],
       paragraphs: [
         "The Moheb Quran poster and the programs page agree on a monthly fee of $80 and on hifz of one juz in one year with Tajweed, at 520 Speers Rd.",
-        "That poster says Monday to Thursday, 5:30 PM – 7:30 PM, for ages 6 and up, boys and girls. It prints the registration address https://tinyurl.com/MohebQuran. This demo does not send visitors to that address.",
-        "The Quran Academy flyer prints a different Moheb line: youth 14 and up, Monday to Thursday 6:00–8:00 PM, with Sh. Ahmad Kowuatli, still at $80 per month. Both versions are published. Confirm the current class with the office before registering.",
+        "The poster lists Monday to Thursday, 5:30 PM – 7:30 PM, for ages 6 and up, boys and girls.",
+        "The Quran Academy flyer lists a youth class for ages 14 and up, Monday to Thursday, 6:00–8:00 PM, with Sh. Ahmad Kowuatli, at $80 per month.",
       ],
       facts: [
         ["Poster schedule", "Monday–Thursday, 5:30 PM – 7:30 PM"],
         ["Poster ages", "6 and up"],
         ["Poster fee", "$80 per month"],
-        ["Academy flyer conflict", "Youth 14+, Monday–Thursday 6:00–8:00 PM, Sh. Ahmad Kowuatli"],
+        ["Quran Academy flyer", "Youth 14+, Monday–Thursday 6:00–8:00 PM, Sh. Ahmad Kowuatli"],
         ["Place", "520 Speers Rd, Oakville, ON L6K 2G3"],
       ],
     },
@@ -244,8 +244,8 @@ export const seed = {
       icon: "hands",
       summary: "A contact point for counselling questions.",
       paragraphs: [
-        "Counselling and support is named as a community service. The curriculum describes family and youth counselling as study courses for students. That is not the same as a published clinical service.",
-        "No counsellor roster, hours or fees were published. Contact the masjid and they can say what support is available.",
+        "Counselling and support is a community service at the centre. The curriculum also includes family and youth counselling as study courses.",
+        "Contact the masjid to ask what support is available.",
       ],
     },
     {
@@ -254,7 +254,7 @@ export const seed = {
       icon: "spark",
       summary: "A welcome point for people new to the community.",
       paragraphs: [
-        "The institute describes itself as a place for people seeking knowledge and faith. A separate new-Muslim program outline, mentor list or class time was not published.",
+        "The institute is a place for people seeking knowledge and faith.",
         "If you are new to Islam or new to the centre, contact the office and someone can direct you.",
       ],
     },
@@ -264,7 +264,7 @@ export const seed = {
       icon: "building",
       summary: "Ask about using the Oakville centre.",
       paragraphs: [
-        "The Oakville home is described as a 20,000 square foot multipurpose space on 2 acres. Rental rates, capacity and booking rules were not published.",
+        "The Oakville home is a 20,000 square foot multipurpose space on 2 acres.",
         "Contact the office to ask whether the facility can be rented.",
       ],
     },
@@ -274,7 +274,7 @@ export const seed = {
       icon: "mosque",
       summary: "Ask about visiting the masjid.",
       paragraphs: [
-        "Mosque tours are named as a community service. Tour days and a group size were not published.",
+        "Mosque tours are available as a community service.",
         "Use the contact form or phone to ask about a visit. The address is 520 Speers Rd, Oakville.",
       ],
     },

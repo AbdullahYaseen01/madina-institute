@@ -94,29 +94,28 @@ function paintPrayer(state) {
   const next = nextPrayer(now, state.settings);
   const { times } = timesForInstant(now, state.settings);
   card.innerHTML = `<div class="prayer-top">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
-        <h2 id="prayer-heading">${icon("mosque")} Prayer times</h2>
-      </div>
+      <h2 id="prayer-heading">${icon("mosque")} Prayer times</h2>
       <p class="prayer-date">${formatGregorian(now)} · ${formatHijri(now, state.settings.hijriOffset)} · Oakville, ON</p>
       <div class="prayer-count"><span data-next-label>${label(next.name)} in</span><strong data-countdown>${countdown(next.at, now)}</strong></div>
     </div>
-    <div class="prayer-body" ${hidden ? "hidden" : ""}>
-      <div class="prayer-pills">${PRAYERS.map((name) => `<div class="pill ${name === next.name ? "is-next" : ""}" data-prayer="${name}">
-        <span>${PRAYER_LABELS[name]}</span><strong>${formatTime(times[name])}</strong>
-      </div>`).join("")}</div>
-      <ul class="prayer-extra">
-        <li>Sunrise ${formatTime(times.sunrise)} · ${state.settings.asrMethod === "hanafi" ? "Hanafi" : "standard"} Asr · ${escNote(state.settings.calculation)}</li>
-        <li>Iqamah demonstration: Fajr +${state.settings.iqamahOffsets.fajr} min (${formatTime(iqamahAt(times.fajr, state.settings.iqamahOffsets.fajr))}). Confirm with the masjid.</li>
-        <li>${(state.settings.jumuah || []).length ? (state.settings.jumuah || []).map((session) => `${session.label}${session.time ? ` · ${session.time}` : ""}`).join("; ") : "Jumu'ah clock times are not published."} Kahf recitation is Fridays at 11:30 a.m.</li>
-      </ul>
-      <div class="prayer-actions">
-        <button type="button" data-prayer-toggle aria-expanded="${!hidden}">${hidden ? "Show times" : "Hide times"}</button>
-        <a href="/prayer-times">Full prayer and iqamah schedule</a>
+    <div class="prayer-fold${hidden ? " is-collapsed" : ""}" id="prayer-fold" ${hidden ? "aria-hidden=\"true\"" : ""}>
+      <div>
+        <div class="prayer-body">
+          <div class="prayer-pills">${PRAYERS.map((name) => `<div class="pill ${name === next.name ? "is-next" : ""}" data-prayer="${name}">
+            <span>${PRAYER_LABELS[name]}</span><strong>${formatTime(times[name])}</strong>
+          </div>`).join("")}</div>
+          <p class="prayer-sunrise">Sunrise ${formatTime(times.sunrise)}</p>
+        </div>
       </div>
+    </div>
+    <div class="prayer-actions">
+      <button type="button" class="prayer-toggle" data-prayer-toggle aria-expanded="${hidden ? "false" : "true"}" aria-controls="prayer-fold">${icon("chevron")}<span>${hidden ? "Show times" : "Hide times"}</span></button>
+      <a class="prayer-schedule" href="/prayer-times">Full schedule</a>
     </div>`;
   card.querySelector("[data-prayer-toggle]")?.addEventListener("click", () => {
     localStorage.setItem("madina-prayer-hidden", hidden ? "0" : "1");
     paintPrayer(getState());
+    document.querySelector("[data-prayer-toggle]")?.focus();
   });
   paintHeroTimes(state, times);
 }
@@ -287,7 +286,9 @@ function bindMonth() {
       }).join("")}
     </tbody></table></div>`;
     const sessions = state.settings.jumuah || [];
-    document.getElementById("jumuah-block").innerHTML = `<h2 style="margin-top:28px">Jumu'ah</h2><p>${sessions.length ? sessions.map((session) => `${session.label}${session.time ? ` at ${session.time}` : ""}`).join("; ") : state.settings.jumuahNote}</p>`;
+    document.getElementById("jumuah-block").innerHTML = sessions.length
+      ? `<h2 style="margin-top:28px">Jumu'ah</h2><p>${sessions.map((session) => `${session.label}${session.time ? ` at ${session.time}` : ""}`).join("; ")}</p>`
+      : "";
   };
   const shift = (amount) => {
     const date = new Date(Date.UTC(Number(label.dataset.year), Number(label.dataset.month) - 1 + amount, 1));
@@ -303,8 +304,4 @@ function bindMonth() {
 
 function label(name) {
   return PRAYER_LABELS[name] || name;
-}
-
-function escNote(value) {
-  return String(value ?? "").replace(/[&<>]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[char]));
 }
