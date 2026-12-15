@@ -106,9 +106,16 @@ export function renderHome(state) {
   </section>`;
 }
 
+export function posterFrame(program, contain = program.fit === "contain") {
+  const src = esc(program.image);
+  const alt = esc(program.alt);
+  const photo = `<img src="${src}" alt="${alt}">`;
+  return `<div class="arch"><div class="program-photo${contain ? " contain" : ""}">${photo}</div></div>`;
+}
+
 export function programCard(program) {
   return `<a class="program-card" href="/programs/${esc(program.slug)}" data-audience="${esc(program.audience)}" data-text="${esc(`${program.title} ${program.summary}`.toLowerCase())}">
-    <div class="arch"><div class="program-photo ${program.fit === "contain" ? "contain" : ""}"><img src="${esc(program.image)}" alt="${esc(program.alt)}"></div></div>
+    ${posterFrame(program)}
     <div class="copy"><h3>${esc(program.title)}</h3><p>${esc(program.summary)}</p><div class="rule"></div>
     ${(program.meta || []).map((line) => `<p class="meta">${esc(line)}</p>`).join("")}
     <span class="more">Learn more ${icon("arrow")}</span></div>

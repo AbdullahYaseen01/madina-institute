@@ -1,7 +1,7 @@
 import { getState } from "./store.js";
 import { esc, cad, campaignMath } from "./util.js";
 import { star } from "./icons.js";
-import { renderHome, programCard, serviceTile, eventRow } from "./home.js";
+import { renderHome, programCard, posterFrame, serviceTile, eventRow } from "./home.js";
 import { renderForm, formIsOpen } from "./forms.js";
 import { renderAdmin } from "./admin.js";
 import { badgeParts, eventStatus, formatEventWhen, toIcs } from "./schedule.js";
@@ -135,7 +135,7 @@ function programDetail(state, slug) {
         <h2>Other programs</h2>
         <ul>${state.programs.filter((item) => item.slug !== program.slug).map((item) => `<li><a href="/programs/${esc(item.slug)}">${esc(item.title)}</a></li>`).join("")}</ul>
       </div>
-      <div class="arch"><div class="program-photo contain"><img src="${esc(program.image)}" alt="${esc(program.alt)}"></div></div>
+      ${posterFrame(program, true)}
     </div></section>`);
 }
 
