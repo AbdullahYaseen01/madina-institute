@@ -15,7 +15,7 @@ export function renderHome(state) {
     </div>`).join("")}
     <div class="wrap hero-inner">
       <div class="hero-stage">
-        ${state.banners.map((banner, index) => `<div class="hero-copy" data-copy="${index}" ${index === 0 ? "" : "hidden"}>
+        ${state.banners.map((banner, index) => `<div class="hero-copy" data-copy="${index}" ${banner.hideWidget ? "data-hide-widget" : ""} ${index === 0 ? "" : "hidden"}>
           <p class="eyebrow">${star()} ${esc(banner.eyebrow)}</p>
           <h1>${esc(banner.title)}</h1>
           <p class="lead">${esc(banner.lead)}</p>

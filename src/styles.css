@@ -647,6 +647,8 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 10
   .hero { min-height: 720px; }
   .page-hero { min-height: 480px; padding: 112px 0 80px; }
   .hero-stage { min-height: 640px; display: flex; flex-direction: column; justify-content: center; padding: 48px 420px 128px 0; }
+  .hero-block.is-widget-off .hero-stage { padding-right: 0; }
+  .hero-block.is-widget-off .hero-copy { max-width: 720px; }
   .prayer-slot {
     position: absolute; z-index: 3; top: 64px; width: 380px; margin: 0;
     right: max(3.5%, calc((100% - 1440px) / 2));
