@@ -78,7 +78,8 @@ function navItem(item, path) {
 }
 
 function footer(settings) {
-  const social = settings.social.map((item) => `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${icon(item.name === "YouTube" ? "play" : item.name === "Instagram" ? "spark" : "people")}<span class="sr">${esc(item.name)}</span></a>`).join("");
+  const socialIcon = { Facebook: "facebook", Instagram: "instagram", YouTube: "youtube" };
+  const social = settings.social.map((item) => `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${icon(socialIcon[item.name] || "spark")}<span class="sr">${esc(item.name)}</span></a>`).join("");
   return `<div class="wrap footer-grid">
     <div>
       <a class="logo-plate" href="/" aria-label="Madina Institute home"><img src="/logo.png" alt="Madina Institute"></a>
@@ -97,7 +98,7 @@ function footer(settings) {
       <li><a href="/programs/quran-academy">Quran Academy</a></li>
       <li><a href="/curriculum">Curriculum</a></li>
     </ul></div>
-    <div><h2>Visit us</h2>
+    <div class="visit"><h2>Visit us</h2>
       <p>${esc(settings.address)}</p>
       <p><a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a></p>
       <p><a href="tel:${esc(settings.phoneTel)}">${esc(settings.phone)}</a></p>
