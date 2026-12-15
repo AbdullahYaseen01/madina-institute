@@ -4,7 +4,7 @@ import { resolve, renderPath, downloadIcs } from "./pages.js";
 import { bindForm } from "./forms.js";
 import { bindAdmin } from "./admin.js";
 import { chatLauncher, chatPanel, bindChat } from "./chat.js";
-import { cad, prefersReducedMotion } from "./util.js";
+import { cad, esc, prefersReducedMotion } from "./util.js";
 import { icon } from "./icons.js";
 import {
   PRAYERS,
@@ -93,8 +93,12 @@ function paintPrayer(state) {
   const now = new Date();
   const next = nextPrayer(now, state.settings);
   const { times } = timesForInstant(now, state.settings);
+  const asrLabel = state.settings.asrMethod === "hanafi" ? "Asr Hanafi" : "Asr Standard";
   card.innerHTML = `<div class="prayer-top">
-      <h2 id="prayer-heading">${icon("mosque")} Prayer times</h2>
+      <div class="prayer-top-row">
+        <h2 id="prayer-heading">${icon("mosque")} Prayer times</h2>
+        <button type="button" class="prayer-toggle" data-prayer-toggle aria-expanded="${hidden ? "false" : "true"}" aria-controls="prayer-fold"><span>${hidden ? "Show times" : "Hide times"}</span></button>
+      </div>
       <p class="prayer-date">${formatGregorian(now)} · ${formatHijri(now, state.settings.hijriOffset)} · Oakville, ON</p>
       <div class="prayer-count"><span data-next-label>${label(next.name)} in</span><strong data-countdown>${countdown(next.at, now)}</strong></div>
     </div>
@@ -104,13 +108,12 @@ function paintPrayer(state) {
           <div class="prayer-pills">${PRAYERS.map((name) => `<div class="pill ${name === next.name ? "is-next" : ""}" data-prayer="${name}">
             <span>${PRAYER_LABELS[name]}</span><strong>${formatTime(times[name])}</strong>
           </div>`).join("")}</div>
+          <p class="prayer-method">${asrLabel}</p>
           <p class="prayer-sunrise">Sunrise ${formatTime(times.sunrise)}</p>
+          <a class="prayer-schedule" href="/prayer-times">Full prayer and iqamah schedule ${icon("arrow")}</a>
+          <p class="prayer-note">${esc(state.settings.calculation)}. ${esc(state.settings.iqamahNote)}</p>
         </div>
       </div>
-    </div>
-    <div class="prayer-actions">
-      <button type="button" class="prayer-toggle" data-prayer-toggle aria-expanded="${hidden ? "false" : "true"}" aria-controls="prayer-fold">${icon("chevron")}<span>${hidden ? "Show times" : "Hide times"}</span></button>
-      <a class="prayer-schedule" href="/prayer-times">Full schedule</a>
     </div>`;
   card.querySelector("[data-prayer-toggle]")?.addEventListener("click", () => {
     localStorage.setItem("madina-prayer-hidden", hidden ? "0" : "1");

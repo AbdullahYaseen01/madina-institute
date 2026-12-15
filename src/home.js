@@ -26,10 +26,8 @@ export function renderHome(state) {
           </div>
         </div>`).join("")}
         <div class="hero-controls">
-          <button class="icon-btn light" type="button" data-hero="prev" aria-label="Previous slide">${icon("arrow")}</button>
-          <button class="icon-btn light" type="button" data-hero="next" aria-label="Next slide">${icon("arrow")}</button>
           <div class="dashes">${state.banners.map((_, index) => `<button class="dash ${index === 0 ? "is-on" : ""}" type="button" data-hero-dot="${index}" aria-label="Show slide ${index + 1}"></button>`).join("")}</div>
-          <button class="icon-btn light" type="button" data-hero="pause" aria-label="Pause slideshow">${icon("pause")}</button>
+          <button class="hero-pause" type="button" data-hero="pause" aria-label="Pause slideshow">${icon("pause")}</button>
         </div>
       </div>
     </div>
