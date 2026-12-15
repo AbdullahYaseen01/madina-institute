@@ -47,11 +47,6 @@ export function renderChrome(path) {
   document.getElementById("announcement").innerHTML = showAnnounce
     ? `<div class="announce"><div class="wrap announce-inner"><p>${announce.href ? `<a href="${safeHref(announce.href)}">${esc(announce.text)}</a>` : esc(announce.text)}</p></div></div>`
     : "";
-  document.getElementById("topbar").innerHTML = `<div class="wrap topbar-inner">
-    <a href="${safeHref(settings.maps)}">${icon("pin")}<span>${esc(settings.address)}</span></a>
-    <a href="mailto:${esc(settings.email)}">${icon("mail")}<span>${esc(settings.email)}</span></a>
-    <a href="tel:${esc(settings.phoneTel)}">${icon("phone")}<span>${esc(settings.phone)}</span></a>
-  </div>`;
   document.getElementById("header").innerHTML = `<div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Madina Institute home"><img src="/logo.png" alt="Madina Institute"></a>
     <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
