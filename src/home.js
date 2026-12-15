@@ -4,7 +4,7 @@ import { badgeParts, eventStatus, formatEventWhen } from "./schedule.js";
 
 export function renderHome(state) {
   const programs = state.programs.filter((item) =>
-    ["sunday-school", "moheb-quran", "foundational-islamic-studies", "quran-academy"].includes(item.slug)
+    ["sunday-school", "foundational-islamic-studies", "quran-academy"].includes(item.slug)
   );
   const events = state.events
     .filter((event) => eventStatus(event) === "upcoming")
@@ -41,6 +41,14 @@ export function renderHome(state) {
   <div class="wrap prayer-slot">
     <aside class="prayer-card" id="prayer-card" aria-labelledby="prayer-heading"></aside>
   </div></div>
+  <div class="wrap">
+    <nav class="quick-links" aria-label="Quick links">
+      <a href="/programs">${mark("learn")}<span><h2>Learn</h2><p>Educational programs for all ages</p></span></a>
+      <a href="/events">${mark("people")}<span><h2>Participate</h2><p>Join events and community activities</p></span></a>
+      <a href="/donate">${mark("give")}<span><h2>Give</h2><p>Support our programs and community services</p></span></a>
+      <a href="/volunteer">${mark("volunteer")}<span><h2>Volunteer</h2><p>Make a difference in our community</p></span></a>
+    </nav>
+  </div>
   <section class="section bg-mist pattern quote-band">
     <div class="wrap">
       <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
@@ -51,38 +59,36 @@ export function renderHome(state) {
     </div>
   </section>
   <section class="section">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">${star()} Care</p>
-        <h2>Community services</h2>
-        <p>Supporting individuals and families through practical care.</p>
-        <div class="service-grid" style="margin-top:24px">${state.services.map(serviceTile).join("")}</div>
-        <p style="margin-top:16px"><a class="more" href="/services">View all services ${icon("arrow")}</a></p>
+    <div class="wrap home-pair">
+      <div class="home-col">
+        <div>
+          <p class="eyebrow">${star()} Care</p>
+          <h2>Community services</h2>
+          <p>Supporting individuals and families through practical care.</p>
+        </div>
+        <div class="service-grid">${state.services.map((service) => serviceTile(service, true)).join("")}</div>
+        <p><a class="more" href="/services">View all services ${icon("arrow")}</a></p>
       </div>
-      <div>
-        <div class="section-head"><div><p class="eyebrow">${star()} Gather</p><h2>Upcoming events</h2><p>Schedules published on the current website. Weekly items show the next date.</p></div></div>
+      <div class="home-col home-events">
+        <div>
+          <p class="eyebrow">${star()} Gather</p>
+          <h2>Upcoming events</h2>
+          <p>Schedules published on the current website. Weekly items show the next date.</p>
+        </div>
         <div class="event-list">${events.map(eventRow).join("") || `<p class="empty">No upcoming events are listed.</p>`}</div>
-        <p style="margin-top:16px"><a class="more" href="/events">View all events ${icon("arrow")}</a></p>
+        <p><a class="more" href="/events">View all events ${icon("arrow")}</a></p>
       </div>
     </div>
   </section>
-  <section class="section pattern bg-mist" aria-labelledby="programs-heading">
+  <section class="section pattern bg-mist home-programs" aria-labelledby="programs-heading">
     <div class="wrap">
       <div class="section-head">
         <div><p class="eyebrow">${star()} Programs</p><h2 id="programs-heading">Our educational programs</h2><p>Programs to deepen faith, build knowledge and strengthen our community.</p></div>
         <a class="more" href="/programs">View all programs ${icon("arrow")}</a>
       </div>
-      <div class="program-grid four">${programs.map(programCard).join("")}</div>
+      <div class="program-grid home">${programs.map(programCard).join("")}</div>
     </div>
   </section>
-  <div class="wrap">
-    <nav class="quick-links" aria-label="Quick links">
-      <a href="/programs">${mark("learn")}<span><h2>Learn</h2><p>Educational programs for all ages</p></span></a>
-      <a href="/events">${mark("people")}<span><h2>Participate</h2><p>Join events and community activities</p></span></a>
-      <a href="/donate">${mark("give")}<span><h2>Give</h2><p>Support our programs and services</p></span></a>
-      <a href="/volunteer">${mark("volunteer")}<span><h2>Volunteer</h2><p>Make a difference in our community</p></span></a>
-    </nav>
-  </div>
   <section class="section bg-navy pattern" aria-labelledby="campaign-heading">
     <div class="wrap campaign">
       <div>
@@ -122,6 +128,15 @@ export function programCard(program) {
   </a>`;
 }
 
+const SERVICE_MARKS = {
+  "food-bank": "food",
+  "nikah-marriage": "ring",
+  counselling: "counselling",
+  "new-muslim-support": "new-muslim",
+  "facility-rentals": "building",
+  "mosque-tours": "mosque",
+};
+
 const SERVICE_PHOTOS = {
   "food-bank": { src: "/images/food-bank.jpg", fit: "poster" },
   "nikah-marriage": { src: "/images/community.jpg", fit: "cover" },
@@ -131,9 +146,13 @@ const SERVICE_PHOTOS = {
   "mosque-tours": { src: "/images/gathering.jpg", fit: "hall" },
 };
 
-export function serviceTile(service) {
+export function serviceTile(service, withMark = false) {
+  const title = `<h3>${esc(service.title)}</h3>`;
+  if (withMark === true) {
+    return `<a class="service-tile" href="/services/${esc(service.slug)}"><span class="service-mark">${mark(SERVICE_MARKS[service.slug] || "mosque")}</span>${title}</a>`;
+  }
   const photo = SERVICE_PHOTOS[service.slug] || { src: "/images/gathering.jpg", fit: "cover" };
-  return `<a class="service-tile" href="/services/${esc(service.slug)}"><img class="${photo.fit}" src="${photo.src}" alt=""><h3>${esc(service.title)}</h3></a>`;
+  return `<a class="service-tile" href="/services/${esc(service.slug)}"><img class="${photo.fit}" src="${photo.src}" alt="">${title}</a>`;
 }
 
 export function eventRow(event) {
