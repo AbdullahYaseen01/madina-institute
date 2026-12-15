@@ -441,7 +441,7 @@ h3 { font-size: var(--h3); line-height: 1.25; }
 .amount { font-family: var(--font-heading); font-size: clamp(36px, 5vw, 56px); color: var(--navy); line-height: 1; margin: 8px 0; }
 .bar { height: 12px; background: var(--track); border-radius: var(--radius-pill); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--blue); border-radius: inherit; }
-.section.quote-band { text-align: center; padding-top: 24px; }
+.section.quote-band { display: flow-root; text-align: center; padding-top: 24px; }
 .quote-band .quick-links { text-align: start; }
 .quote-band .bismillah { margin-top: 40px; }
 .quote-band blockquote { font-family: var(--font-heading); font-size: clamp(26px, 3vw, 36px); color: var(--text-heading); line-height: 1.35; }
@@ -667,7 +667,7 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 10
   .hero-controls { align-self: start; }
   .section.quote-band { padding-top: 0; }
   .quote-band .bismillah { margin-top: 72px; }
-  .quick-links { grid-template-columns: repeat(4, 1fr); margin-top: -56px; padding: 20px 8px; border-radius: 17px; min-height: 95px; align-items: center; }
+  .quick-links { grid-template-columns: repeat(4, 1fr); margin-top: -48px; padding: 20px 8px; border-radius: 22px; min-height: 96px; align-items: center; position: relative; z-index: 4; }
   .quick-links a { justify-content: center; gap: 17px; min-height: 54px; padding: 0 12px; border: 0; }
   .quick-links .ql-mark { width: 57px; height: 53px; }
   .quick-links h2 { font-size: 18px; line-height: 1.2; }
