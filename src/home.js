@@ -85,15 +85,6 @@ export function renderHome(state) {
       </div>
     </div>
   </section>
-  <section class="section pattern bg-mist home-programs" aria-labelledby="programs-heading">
-    <div class="wrap">
-      <div class="section-head">
-        <div><p class="eyebrow">${star()} Programs</p><h2 id="programs-heading">Our educational programs</h2><p>Programs to deepen faith, build knowledge and strengthen our community.</p></div>
-        <a class="more" href="/programs">View all programs ${icon("arrow")}</a>
-      </div>
-      <div class="program-grid home">${programs.map(programCard).join("")}</div>
-    </div>
-  </section>
   <section class="section bg-navy pattern" aria-labelledby="campaign-heading">
     <div class="wrap campaign">
       <div>
@@ -112,6 +103,15 @@ export function renderHome(state) {
           <a class="btn btn-outline" href="/qard-hasana">About the campaign</a>
         </div>
       </div>
+    </div>
+  </section>
+  <section class="section pattern bg-mist home-programs" aria-labelledby="programs-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">${star()} Programs</p><h2 id="programs-heading">Our educational programs</h2><p>Programs to deepen faith, build knowledge and strengthen our community.</p></div>
+        <a class="more" href="/programs">View all programs ${icon("arrow")}</a>
+      </div>
+      <div class="program-grid home">${programs.map(programCard).join("")}</div>
     </div>
   </section>
 `;
