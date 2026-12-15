@@ -43,10 +43,10 @@ export function renderHome(state) {
   </div></div>
   <div class="wrap">
     <nav class="quick-links" aria-label="Quick links">
-      <a href="/programs"><img class="ql-photo" src="/images/ql-learn.jpg" alt=""><span><h2>Learn</h2><p>Educational programs for all ages</p></span></a>
-      <a href="/events"><img class="ql-photo" src="/images/ql-participate.jpg" alt=""><span><h2>Participate</h2><p>Join events and community activities</p></span></a>
-      <a href="/donate"><img class="ql-photo" src="/images/ql-give.jpg" alt=""><span><h2>Give</h2><p>Support our programs and services</p></span></a>
-      <a href="/volunteer"><img class="ql-photo" src="/images/ql-volunteer.jpg" alt=""><span><h2>Volunteer</h2><p>Make a difference in our community</p></span></a>
+      <a href="/programs"><img class="ql-photo" src="/images/community.jpg" alt=""><span><h2>Learn</h2><p>Educational programs for all ages</p></span></a>
+      <a href="/events"><img class="ql-photo" src="/images/gathering.jpg" alt=""><span><h2>Participate</h2><p>Join events and community activities</p></span></a>
+      <a href="/donate"><img class="ql-photo" src="/images/outdoor-sign.png" alt=""><span><h2>Give</h2><p>Support our programs and services</p></span></a>
+      <a href="/volunteer"><img class="ql-photo poster" src="/images/food-bank.jpg" alt=""><span><h2>Volunteer</h2><p>Make a difference in our community</p></span></a>
     </nav>
   </div>
   <section class="section pattern bg-mist" aria-labelledby="programs-heading">
@@ -122,17 +122,17 @@ export function programCard(program) {
 }
 
 const SERVICE_PHOTOS = {
-  "food-bank": "/images/svc-food.jpg",
-  "nikah-marriage": "/images/svc-nikah.jpg",
-  counselling: "/images/svc-counsel.jpg",
-  "new-muslim-support": "/images/svc-welcome.jpg",
-  "facility-rentals": "/images/svc-hall.jpg",
-  "mosque-tours": "/images/svc-mosque.jpg",
+  "food-bank": { src: "/images/food-bank.jpg", fit: "poster" },
+  "nikah-marriage": { src: "/images/community.jpg", fit: "cover" },
+  counselling: { src: "/images/community.jpg", fit: "cover" },
+  "new-muslim-support": { src: "/images/gathering.jpg", fit: "cover" },
+  "facility-rentals": { src: "/images/outdoor-sign.png", fit: "cover" },
+  "mosque-tours": { src: "/images/gathering.jpg", fit: "hall" },
 };
 
 export function serviceTile(service) {
-  const photo = SERVICE_PHOTOS[service.slug] || "/images/gathering.jpg";
-  return `<a class="service-tile" href="/services/${esc(service.slug)}"><img src="${photo}" alt=""><h3>${esc(service.title)}</h3></a>`;
+  const photo = SERVICE_PHOTOS[service.slug] || { src: "/images/gathering.jpg", fit: "cover" };
+  return `<a class="service-tile" href="/services/${esc(service.slug)}"><img class="${photo.fit}" src="${photo.src}" alt=""><h3>${esc(service.title)}</h3></a>`;
 }
 
 export function eventRow(event) {
