@@ -203,8 +203,6 @@ h3 { font-size: var(--h3); line-height: 1.25; }
 .hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-vector { position: absolute; inset: 0; }
 .hero-vector svg { width: 100%; height: 100%; display: block; }
-.prayer-art { width: min(260px, 78%); margin-top: 8px; color: var(--white); }
-.prayer-art svg { width: 100%; height: auto; display: block; }
 .hero-shade {
   position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgba(9,33,69,.96) 0%, rgba(9,33,69,.9) 38%, rgba(9,33,69,.55) 68%, rgba(9,33,69,.28) 100%);
@@ -215,8 +213,7 @@ h3 { font-size: var(--h3); line-height: 1.25; }
 .hero h1, .hero .lead, .hero .eyebrow { color: var(--white); }
 .hero .lead { color: rgba(255,255,255,.92); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.hero-prayer-banner { margin-top: 22px; max-width: 460px; }
-.hero-copy.is-prayer .hero-actions { margin-top: 18px; }
+.hero-prayer-banner { margin-top: 28px; max-width: 460px; }
 .hero-controls { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
 .dashes { display: flex; gap: 8px; }
 .dash { width: 28px; height: 4px; border: 0; border-radius: 4px; background: rgba(255,255,255,.45); padding: 0; }
@@ -660,10 +657,10 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 10
   .hero-copy { max-width: 720px; }
   .hero-copy.is-prayer {
     max-width: none; width: 100%; display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(240px, 400px);
-    gap: 28px 40px; align-items: center;
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 440px);
+    gap: 28px 48px; align-items: center;
   }
-  .hero-copy.is-prayer .prayer-art { width: 100%; margin-top: 0; }
+  .hero-copy.is-prayer .hero-prayer-banner { margin-top: 0; max-width: none; width: 100%; }
   .hero-controls { align-self: start; }
   .section.quote-band { padding-top: 0; }
   .quote-band .bismillah { margin-top: 72px; }

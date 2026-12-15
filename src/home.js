@@ -1,5 +1,5 @@
 import { esc, campaignMath, cad } from "./util.js";
-import { icon, mark, prayerBackdrop, prayerScene, star } from "./icons.js";
+import { icon, mark, prayerBackdrop, star } from "./icons.js";
 import { badgeParts, formatEventWhen } from "./schedule.js";
 
 export function renderHome(state) {
@@ -20,13 +20,12 @@ export function renderHome(state) {
             <p class="eyebrow">${star()} ${esc(banner.eyebrow)}</p>
             <h1>${esc(banner.title)}</h1>
             <p class="lead">${esc(banner.lead)}</p>
-            ${banner.kind === "prayer" ? `<div class="hero-prayer-banner"><aside class="prayer-card" id="prayer-card" aria-labelledby="prayer-heading"></aside></div>` : ""}
             <div class="hero-actions">
               <a class="btn btn-white" href="${esc(banner.primary.href)}">${esc(banner.primary.label)}</a>
               <a class="btn btn-white-outline" href="${esc(banner.secondary.href)}">${esc(banner.secondary.label)}</a>
             </div>
           </div>
-          ${banner.vector === "prayer" ? `<div class="prayer-art">${prayerScene()}</div>` : ""}
+          ${banner.kind === "prayer" ? `<div class="hero-prayer-banner"><aside class="prayer-card" id="prayer-card" aria-labelledby="prayer-heading"></aside></div>` : ""}
         </div>`).join("")}
         <div class="hero-controls">
           <button class="icon-btn light" type="button" data-hero="prev" aria-label="Previous slide">${icon("arrow")}</button>
