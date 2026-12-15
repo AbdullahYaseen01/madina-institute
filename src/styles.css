@@ -379,12 +379,33 @@ h3 { font-size: var(--h3); line-height: 1.25; }
 .socials a { width: 44px; height: 44px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 50%; display: grid; place-items: center; }
 .socials .icon { width: 18px; height: 18px; }
 .page-hero {
-  padding: 72px 0 56px;
-  background: linear-gradient(180deg, var(--mist) 0%, #f8fbfe 100%);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: flex-end;
+  min-height: 420px; padding: 88px 0 64px;
+  background: var(--navy); color: var(--white);
 }
-.page-hero .wrap { position: relative; z-index: 1; }
-.page-hero.pattern::before { opacity: .055; }
-.page-hero h1, .page-hero .lead { text-wrap: pretty; }
+.page-hero-media {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+}
+.page-hero-media.frame-hall { object-position: center 72%; }
+.page-hero-media.frame-lecture { object-position: center 22%; }
+.page-hero-media.frame-centre { object-position: center 42%; }
+.page-hero-shade {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(9,33,69,.18) 0%, rgba(9,33,69,0) 46%, rgba(9,33,69,.5) 100%),
+    linear-gradient(100deg, rgba(9,33,69,.93) 0%, rgba(9,33,69,.82) 30%, rgba(9,33,69,.48) 58%, rgba(9,33,69,.2) 100%);
+}
+.page-hero .wrap { position: relative; z-index: 1; display: grid; gap: 8px; }
+.page-hero .eyebrow { color: #d7ecff; margin-bottom: 4px; }
+.page-hero h1, .page-hero .lead { color: var(--white); text-wrap: pretty; }
+.page-hero h1 { max-width: 18ch; text-shadow: 0 10px 30px rgba(9,33,69,.35); }
+.page-hero .lead { color: rgba(255,255,255,.92); max-width: 38rem; }
+@media (max-width: 639px) {
+  .page-hero { min-height: 360px; padding: 72px 0 48px; }
+  .page-hero-shade { background: linear-gradient(180deg, rgba(9,33,69,.45) 0%, rgba(9,33,69,.88) 100%); }
+}
 .stack { display: grid; gap: 16px; }
 .prose { display: grid; gap: 14px; max-width: 760px; }
 .facts { width: 100%; border-collapse: collapse; }
@@ -542,6 +563,7 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 10
   .nav-item:hover .nav-sub, .nav-item:focus-within .nav-sub, .nav-item.is-open .nav-sub { display: grid; }
   .submenu-btn { display: none; }
   .hero { min-height: 720px; }
+  .page-hero { min-height: 480px; padding: 112px 0 80px; }
   .hero-stage { min-height: 640px; display: flex; flex-direction: column; justify-content: center; padding: 48px 420px 88px 0; }
   .prayer-slot {
     position: absolute; z-index: 3; top: 64px; width: 380px; margin: 0;

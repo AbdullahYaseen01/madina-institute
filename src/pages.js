@@ -63,8 +63,25 @@ function page(title, html) {
   return { title: `${title} | Madina Institute`, html };
 }
 
+function heroScene(eyebrow) {
+  const visit = new Set(["Visit", "Contact", "404"]);
+  const learn = new Set(["Learn", "Program", "Participate", "Event", "Past event", "Curriculum", "FAQs", "Apply", "Volunteer", "Careers", "Role", "Closed posting", "Seniors"]);
+  if (visit.has(eyebrow)) return { src: "/images/outdoor-sign.png", frame: "centre" };
+  if (learn.has(eyebrow)) return { src: "/images/community.jpg", frame: "lecture" };
+  return { src: "/images/gathering.jpg", frame: "hall" };
+}
+
 function hero(eyebrow, title, lead) {
-  return `<section class="page-hero pattern"><div class="wrap"><p class="eyebrow">${star()} ${esc(eyebrow)}</p><h1>${esc(title)}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}</div></section>`;
+  const scene = heroScene(eyebrow);
+  return `<section class="page-hero">
+    <img class="page-hero-media frame-${scene.frame}" src="${scene.src}" alt="">
+    <div class="page-hero-shade"></div>
+    <div class="wrap">
+      <p class="eyebrow">${star()} ${esc(eyebrow)}</p>
+      <h1>${esc(title)}</h1>
+      ${lead ? `<p class="lead">${esc(lead)}</p>` : ""}
+    </div>
+  </section>`;
 }
 
 function about(state) {
@@ -100,7 +117,7 @@ function about(state) {
       <article class="card"><h3>Hope and growth</h3><p>${esc(state.settings.vision)}</p></article>
       <article class="card"><h3>Traditional schools</h3><p>Ahl al-Sunnah, with the Ash'ari, Maturidi and Athari schools of theology, and the four schools of law. Hanafi and Shafi study is part of the curriculum.</p></article>
       <article class="card"><h3>Compassion</h3><p>The institute says unconditional compassion is a foundation of the religion, and that violence, whether verbal, intellectual or physical, is contrary to the core message of Islam.</p></article>
-      <article class="card"><h3>Women in the work</h3><p>The current About page says sisters serve in management, teaching, design, marketing and social events. It does not name them, so this demo does not add names.</p></article>
+      <article class="card"><h3>Women in the work</h3><p>Sisters serve in management, teaching, design, marketing and social events.</p></article>
     </div>
   </div></section>
   <section class="section"><div class="wrap">
