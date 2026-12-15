@@ -1,5 +1,6 @@
 import { esc } from "./util.js";
-import { demoEntered, enterDemo, update, resetDemo } from "./store.js";
+import { renderForm } from "./forms.js";
+import { demoEntered, enterDemo, getState, update, resetDemo } from "./store.js";
 import { cad, campaignMath } from "./util.js";
 import { toast } from "./util.js";
 
@@ -154,7 +155,7 @@ function formBuilder(state, slug) {
 }
 
 function fieldEditor(field, index) {
-  return `<div class="card" data-field-index="${index}">
+  return `<div class="card" data-field-index="${index}" data-field-id="${esc(field.id)}">
     <label class="field"><span>Label</span><input name="label-${index}" value="${esc(field.label)}"></label>
     <label class="field"><span>Type</span><select name="type-${index}">${["text", "textarea", "email", "phone", "number", "date", "select", "radio", "checkboxes", "consent", "address", "hidden"].map((type) => `<option ${field.type === type ? "selected" : ""}>${type}</option>`).join("")}</select></label>
     <label class="check"><input type="checkbox" name="required-${index}" ${field.required ? "checked" : ""}> <span>Required</span></label>
@@ -314,12 +315,13 @@ function saveAdmin(form) {
 function readFields(form) {
   return [...form.querySelectorAll("[data-field-index]")].map((card) => {
     const index = card.dataset.fieldIndex;
-    const options = String(new FormData(form).get(`options-${index}`) || "").split(",").map((item) => item.trim()).filter(Boolean);
+    const data = new FormData(form);
+    const options = String(data.get(`options-${index}`) || "").split(",").map((item) => item.trim()).filter(Boolean);
     return {
-      id: `field-${index}-${Math.random().toString(36).slice(2, 6)}`,
-      label: new FormData(form).get(`label-${index}`),
-      type: new FormData(form).get(`type-${index}`),
-      required: new FormData(form).get(`required-${index}`) === "on",
+      id: card.dataset.fieldId || `field-${index}`,
+      label: data.get(`label-${index}`),
+      type: data.get(`type-${index}`),
+      required: data.get(`required-${index}`) === "on",
       options,
     };
   });
@@ -344,6 +346,7 @@ function wireFields(root) {
     const next = index + Number(button.dataset.move);
     update((state) => {
       const record = state.forms.find((item) => item.slug === form.dataset.slug);
+      record.fields = readFields(form);
       if (next < 0 || next >= record.fields.length) return;
       const [item] = record.fields.splice(index, 1);
       record.fields.splice(next, 0, item);
@@ -354,22 +357,20 @@ function wireFields(root) {
     const index = Number(button.closest("[data-field-index]").dataset.fieldIndex);
     update((state) => {
       const record = state.forms.find((item) => item.slug === form.dataset.slug);
+      record.fields = readFields(form);
       record.fields.splice(index, 1);
     });
     window.dispatchEvent(new Event("madina-render"));
   }));
   const preview = root.querySelector("#form-preview");
   if (preview) {
-    import("./forms.js").then(({ renderForm }) => {
-      const record = JSON.parse(JSON.stringify(readFields(form)));
-      const live = { slug: "preview", intro: "Preview", confirmation: "", fields: record.length ? record : [] };
-      const source = form.dataset.slug;
-      import("./store.js").then(({ getState }) => {
-        const original = getState().forms.find((item) => item.slug === source);
-        preview.innerHTML = renderForm({ ...original, fields: readFields(form) });
-      });
-      live.slug = source;
-    });
+    const paint = () => {
+      const original = getState().forms.find((item) => item.slug === form.dataset.slug);
+      if (!original) return;
+      preview.innerHTML = renderForm({ ...original, intro: original.intro, fields: readFields(form) });
+    };
+    form.addEventListener("input", paint);
+    paint();
   }
 }
 

@@ -1,5 +1,5 @@
 import { getState } from "./store.js";
-import { esc, safeHref } from "./util.js";
+import { esc, safeHref, trapFocus } from "./util.js";
 import { icon, skyline } from "./icons.js";
 
 const NAV = [
@@ -24,6 +24,8 @@ const NAV = [
       ["/programs/moheb-quran", "Moheb Quran"],
       ["/programs/foundational-islamic-studies", "Foundational Islamic Studies"],
       ["/programs/quran-academy", "Quran Academy"],
+      ["/programs/building-bridges", "Building Bridges"],
+      ["/programs/ladies-seerah", "Ladies Seerah"],
     ],
   },
   { href: "/events", label: "Events" },
@@ -107,6 +109,7 @@ function footer(settings) {
 }
 
 let detachChrome = () => {};
+let releaseNav = () => {};
 
 export function bindChrome() {
   detachChrome();
@@ -126,6 +129,8 @@ export function bindChrome() {
   detachChrome = () => {
     window.removeEventListener("scroll", onScroll);
     document.removeEventListener("keydown", onKey);
+    releaseNav();
+    document.body.classList.remove("lock");
   };
   toggle?.addEventListener("click", () => setNav(nav, toggle, toggle.getAttribute("aria-expanded") !== "true"));
   nav.querySelectorAll(".submenu-btn").forEach((button) => {
@@ -142,11 +147,15 @@ export function bindChrome() {
 }
 
 function setNav(nav, toggle, open) {
+  releaseNav();
   nav.classList.toggle("is-open", open);
   toggle.setAttribute("aria-expanded", String(open));
   toggle.querySelector(".sr").textContent = open ? "Close menu" : "Open menu";
   document.body.classList.toggle("lock", open);
-  if (open) nav.querySelector("a")?.focus();
+  if (open) {
+    releaseNav = trapFocus(nav);
+    nav.querySelector("a, button")?.focus();
+  }
 }
 
 export function closeNav() {

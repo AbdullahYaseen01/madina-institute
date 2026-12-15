@@ -1,4 +1,4 @@
-import { esc, safeHref } from "./util.js";
+import { esc, safeHref, trapFocus } from "./util.js";
 import { icon } from "./icons.js";
 import { getState } from "./store.js";
 
@@ -99,11 +99,14 @@ export function bindChat(root) {
   const input = root.querySelector("#ask-input");
   const log = root.querySelector(".chat-log");
   let previous = null;
+  let release = () => {};
   function open(show) {
+    release();
     panel.hidden = !show;
     launcher.setAttribute("aria-expanded", String(show));
     if (show) {
       previous = document.activeElement;
+      release = trapFocus(panel);
       input.focus();
     } else previous?.focus?.();
   }

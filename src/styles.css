@@ -180,13 +180,15 @@ h3 { font-size: var(--h3); line-height: 1.25; }
   min-height: 44px; display: flex; align-items: center;
 }
 .nav-link[aria-current="page"] { color: var(--blue); box-shadow: inset 0 -2px 0 var(--blue); }
-.nav-sub { display: grid; padding: 0 0 8px 16px; }
+.nav-sub { display: none; padding: 0 0 8px 16px; }
+.nav-item.is-open .nav-sub { display: grid; }
 .nav-sub a { font-size: 16px; font-weight: 600; color: var(--text-body); }
 .submenu-btn {
   width: 100%; display: flex; justify-content: space-between; align-items: center;
   background: none; border: 0; padding: 0; min-height: 44px; font-weight: 700; color: var(--text-heading);
 }
 
+.hero-block { position: relative; }
 .hero { position: relative; color: var(--white); background: var(--navy); isolation: isolate; overflow: hidden; }
 .hero-slide { position: absolute; inset: 0; opacity: 0; z-index: -2; }
 .hero-slide.is-on { opacity: 1; }
@@ -196,7 +198,8 @@ h3 { font-size: var(--h3); line-height: 1.25; }
   background: linear-gradient(90deg, rgba(9,33,69,.96) 0%, rgba(9,33,69,.9) 38%, rgba(9,33,69,.55) 68%, rgba(9,33,69,.28) 100%);
 }
 .hero-pattern { position: absolute; inset: 0; z-index: -1; opacity: .45; pointer-events: none; }
-.hero-inner { position: relative; padding: 40px 0 32px; display: grid; gap: 24px; }
+.hero-inner { position: relative; z-index: 1; padding: 40px 0 32px; display: grid; gap: 24px; }
+.hero-stage { position: relative; z-index: 1; }
 .hero h1, .hero .lead, .hero .eyebrow { color: var(--white); }
 .hero .lead { color: rgba(255,255,255,.92); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -236,7 +239,7 @@ h3 { font-size: var(--h3); line-height: 1.25; }
 
 .quick-links {
   display: grid; gap: 8px; background: var(--white); border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card); padding: 8px; margin-top: -28px; position: relative; z-index: 3;
+  box-shadow: var(--shadow-card); padding: 8px; margin-top: 24px; position: relative; z-index: 3;
 }
 .quick-links a {
   display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit;
@@ -397,7 +400,16 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 10
 .bubble { padding: 10px 12px; border-radius: 16px; background: var(--mist); }
 .bubble.user { background: var(--tint); justify-self: end; }
 .suggest { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 8px; }
-.suggest button { min-height: 40px; border-radius: var(--radius-pill); border: 1.5px solid var(--line); background: var(--white); padding: 0 12px; font-weight: 700; color: var(--blue); }
+.suggest button { min-height: 44px; border-radius: var(--radius-pill); border: 1.5px solid var(--line); background: var(--white); padding: 0 12px; font-weight: 700; color: var(--blue); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.month-table { min-width: 760px; }
+.month-table tr.is-today { background: var(--tint); }
+.month-table tr.is-today td { font-weight: 700; color: var(--text-heading); }
+.value-grid { display: grid; gap: 16px; margin-top: 24px; }
+.value-grid article h3 { font-size: 22px; margin-bottom: 8px; }
+@media (min-width: 640px) {
+  .value-grid { grid-template-columns: 1fr 1fr; }
+}
 .chat-form input { flex: 1; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line); padding: 0 12px; }
 .disclaimer { font-size: 14px; padding: 0 14px 12px; }
 #toast {
@@ -408,6 +420,7 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 10
 #toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
 .empty { padding: 24px; background: var(--white); border-radius: var(--radius-xl); }
 
+.prayer-slot { position: relative; z-index: 2; margin-top: 20px; }
 @media (min-width: 640px) {
   .wrap { width: min(var(--max), calc(100% - 48px)); }
   .quick-links { grid-template-columns: 1fr 1fr; }
@@ -432,8 +445,12 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 10
   }
   .nav-item:hover .nav-sub, .nav-item:focus-within .nav-sub, .nav-item.is-open .nav-sub { display: grid; }
   .submenu-btn { display: none; }
-  .hero-inner { grid-template-columns: minmax(0, 1fr) 380px; align-items: center; min-height: 640px; padding: 48px 0 88px; }
-  .prayer-card { align-self: center; }
+  .hero { min-height: 720px; }
+  .hero-stage { min-height: 640px; display: flex; flex-direction: column; justify-content: center; padding: 48px 420px 88px 0; }
+  .prayer-slot {
+    position: absolute; z-index: 3; top: 64px; width: 380px; margin: 0;
+    right: max(3.5%, calc((100% - 1440px) / 2));
+  }
   .quick-links { grid-template-columns: repeat(4, 1fr); margin-top: -48px; }
   .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; }
   .campaign { grid-template-columns: 1.1fr .9fr; }

@@ -11,14 +11,14 @@ export function renderHome(state) {
     .sort((a, b) => badgeParts(a).when - badgeParts(b).when)
     .slice(0, 4);
   const math = campaignMath(state.campaign);
-  return `<section class="hero" aria-roledescription="carousel" aria-label="Highlights">
+  return `<div class="hero-block"><section class="hero" aria-roledescription="carousel" aria-label="Highlights">
     <div class="hero-shade"></div>
     <div class="hero-pattern pattern"></div>
     ${state.banners.map((banner, index) => `<div class="hero-slide ${index === 0 ? "is-on" : ""}" data-slide="${index}" aria-hidden="${index === 0 ? "false" : "true"}">
       <img src="${esc(banner.image)}" alt="${esc(banner.alt)}">
     </div>`).join("")}
     <div class="wrap hero-inner">
-      <div>
+      <div class="hero-stage">
         ${state.banners.map((banner, index) => `<div class="hero-copy" data-copy="${index}" ${index === 0 ? "" : "hidden"}>
           <p class="eyebrow">${star()} ${esc(banner.eyebrow)}</p>
           <h1>${esc(banner.title)}</h1>
@@ -36,9 +36,11 @@ export function renderHome(state) {
           <button class="icon-btn light" type="button" data-hero="pause" aria-label="Pause slideshow">${icon("pause")}</button>
         </div>
       </div>
-      <aside class="prayer-card" id="prayer-card" aria-labelledby="prayer-heading"></aside>
     </div>
   </section>
+  <div class="wrap prayer-slot">
+    <aside class="prayer-card" id="prayer-card" aria-labelledby="prayer-heading"></aside>
+  </div></div>
   <div class="wrap">
     <nav class="quick-links" aria-label="Quick links">
       <a href="/programs">${icon("book")}<span><h2>Learn</h2><p>Educational programs for all ages</p></span></a>

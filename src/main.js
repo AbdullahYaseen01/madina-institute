@@ -17,11 +17,13 @@ import {
   monthTable,
   nextPrayer,
   timesForInstant,
+  torontoParts,
   weekdayName,
 } from "./prayer.js";
 
 let heroTimer = null;
 let clockTimer = null;
+let onVisibility = null;
 let pushScroll = false;
 
 initState();
@@ -176,12 +178,19 @@ function startHero() {
   document.querySelector("[data-hero=next]")?.addEventListener("click", () => show(index + 1));
   document.querySelectorAll("[data-hero-dot]").forEach((dot) => dot.addEventListener("click", () => show(Number(dot.dataset.heroDot))));
   button?.addEventListener("click", () => { paused = !paused; sync(); });
+  onVisibility = () => {
+    if (document.hidden) clearInterval(heroTimer);
+    else if (!paused) sync();
+  };
+  document.addEventListener("visibilitychange", onVisibility);
   sync();
 }
 
 function stopTimers() {
   clearInterval(heroTimer);
   clearInterval(clockTimer);
+  if (onVisibility) document.removeEventListener("visibilitychange", onVisibility);
+  onVisibility = null;
 }
 
 function bindFilters() {
@@ -265,14 +274,18 @@ function bindMonth() {
     const month = Number(label.dataset.month);
     const state = getState();
     const rows = monthTable(year, month, state.settings);
+    const today = torontoParts(new Date());
     label.textContent = new Intl.DateTimeFormat("en-CA", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
     const head = ["Day", ...["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"].map((name) => name), "Fajr iqamah"];
-    document.getElementById("month-table").innerHTML = `<table class="month-table"><thead><tr>${head.map((item) => `<th>${item}</th>`).join("")}</tr></thead><tbody>
-      ${rows.map((row) => `<tr><td>${weekdayName(year, month, row.day)} ${row.day}</td>
+    document.getElementById("month-table").innerHTML = `<div class="table-scroll"><table class="month-table"><thead><tr>${head.map((item) => `<th>${item}</th>`).join("")}</tr></thead><tbody>
+      ${rows.map((row) => {
+        const on = today.year === String(year) && Number(today.month) === month && Number(today.day) === row.day;
+        return `<tr class="${on ? "is-today" : ""}"><td>${weekdayName(year, month, row.day)} ${row.day}</td>
         <td>${formatTime(row.times.fajr)}</td><td>${formatTime(row.times.sunrise)}</td><td>${formatTime(row.times.dhuhr)}</td>
         <td>${formatTime(row.times.asr)}</td><td>${formatTime(row.times.maghrib)}</td><td>${formatTime(row.times.isha)}</td>
-        <td>${formatTime(iqamahAt(row.times.fajr, state.settings.iqamahOffsets.fajr))}</td></tr>`).join("")}
-    </tbody></table>`;
+        <td>${formatTime(iqamahAt(row.times.fajr, state.settings.iqamahOffsets.fajr))}</td></tr>`;
+      }).join("")}
+    </tbody></table></div>`;
     const sessions = state.settings.jumuah || [];
     document.getElementById("jumuah-block").innerHTML = `<h2 style="margin-top:28px">Jumu'ah</h2><p>${sessions.length ? sessions.map((session) => `${session.label}${session.time ? ` at ${session.time}` : ""}`).join("; ") : state.settings.jumuahNote}</p>`;
   };

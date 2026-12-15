@@ -95,6 +95,16 @@ function about(state) {
     </aside>
   </div></section>
   <section class="section bg-mist pattern"><div class="wrap">
+    <p class="eyebrow">${star()} What guides the work</p>
+    <h2>Approach and values</h2>
+    <div class="value-grid">
+      <article class="card"><h3>Hope and growth</h3><p>${esc(state.settings.vision)}</p></article>
+      <article class="card"><h3>Traditional schools</h3><p>Ahl al-Sunnah, with the Ash'ari, Maturidi and Athari schools of theology, and the four schools of law. Hanafi and Shafi study is part of the curriculum.</p></article>
+      <article class="card"><h3>Compassion</h3><p>The institute says unconditional compassion is a foundation of the religion, and that violence, whether verbal, intellectual or physical, is contrary to the core message of Islam.</p></article>
+      <article class="card"><h3>Women in the work</h3><p>The current About page says sisters serve in management, teaching, design, marketing and social events. It does not name them, so this demo does not add names.</p></article>
+    </div>
+  </div></section>
+  <section class="section"><div class="wrap">
     <h2>From the current website</h2>
     <div class="card-grid" style="margin-top:20px">${state.testimonials.map((item) => `<figure class="card"><blockquote>“${esc(item.quote)}”</blockquote><figcaption class="meta" style="margin-top:12px">${esc(item.name)}</figcaption><p>${esc(item.note)}</p></figure>`).join("")}</div>
   </div></section>`;
@@ -122,6 +132,8 @@ function programDetail(state, slug) {
         <h2>Published details</h2>
         <table class="facts">${(program.facts || []).map(([key, value]) => `<tr><th>${esc(key)}</th><td>${esc(value)}</td></tr>`).join("")}</table>
         <p><a class="btn" href="/apply">Program interest form</a></p>
+        <h2>Other programs</h2>
+        <ul>${state.programs.filter((item) => item.slug !== program.slug).map((item) => `<li><a href="/programs/${esc(item.slug)}">${esc(item.title)}</a></li>`).join("")}</ul>
       </div>
       <div class="arch"><div class="program-photo contain"><img src="${esc(program.image)}" alt="${esc(program.alt)}"></div></div>
     </div></section>`);
@@ -170,9 +182,19 @@ function serviceDetail(state, slug, label) {
   const service = state.services.find((item) => item.slug === slug);
   if (!service) return null;
   return page(label || service.title, `${hero("Service", service.title, service.summary)}
-    <section class="section"><div class="wrap prose">
-      ${service.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}
-      <p><a class="btn" href="/contact">Contact the office</a></p>
+    <section class="section"><div class="wrap split">
+      <div class="prose">
+        ${service.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}
+      </div>
+      <aside class="card">
+        <h2>Ask the office</h2>
+        <p>520 Speers Rd, Oakville, ON L6K 2G3</p>
+        <p><a href="mailto:info@madinainstitute.ca">info@madinainstitute.ca</a></p>
+        <p><a href="tel:+16475350896">+1 647-535-0896</a></p>
+        <p><a class="btn" href="/contact">Contact form</a></p>
+        ${service.slug === "food-bank" ? `<p><a class="more" href="/events/madina-mercy-food-bank">Friday food-bank time</a></p>` : ""}
+        ${service.slug === "mosque-tours" ? `<p><a class="more" href="/location">Map and directions</a></p>` : ""}
+      </aside>
     </div></section>`);
 }
 
