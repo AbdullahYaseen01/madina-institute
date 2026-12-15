@@ -1,5 +1,5 @@
 import { esc, campaignMath, cad } from "./util.js";
-import { icon, mark, star } from "./icons.js";
+import { icon, mark, prayerBackdrop, prayerScene, star } from "./icons.js";
 import { badgeParts, formatEventWhen } from "./schedule.js";
 
 export function renderHome(state) {
@@ -11,19 +11,22 @@ export function renderHome(state) {
     <div class="hero-shade"></div>
     <div class="hero-pattern pattern"></div>
     ${state.banners.map((banner, index) => `<div class="hero-slide ${index === 0 ? "is-on" : ""}" data-slide="${index}" aria-hidden="${index === 0 ? "false" : "true"}">
-      <img src="${esc(banner.image)}" alt="${esc(banner.alt)}">
+      ${banner.vector === "prayer" ? `<div class="hero-vector">${prayerBackdrop()}</div>` : `<img src="${esc(banner.image)}" alt="${esc(banner.alt)}">`}
     </div>`).join("")}
     <div class="wrap hero-inner">
       <div class="hero-stage">
         ${state.banners.map((banner, index) => `<div class="hero-copy" data-copy="${index}" ${banner.hideWidget ? "data-hide-widget" : ""} ${index === 0 ? "" : "hidden"}>
-          <p class="eyebrow">${star()} ${esc(banner.eyebrow)}</p>
-          <h1>${esc(banner.title)}</h1>
-          <p class="lead">${esc(banner.lead)}</p>
-          ${banner.kind === "prayer" ? `<div class="hero-times" data-hero-times></div>` : ""}
-          <div class="hero-actions">
-            <a class="btn btn-white" href="${esc(banner.primary.href)}">${esc(banner.primary.label)}</a>
-            <a class="btn btn-white-outline" href="${esc(banner.secondary.href)}">${esc(banner.secondary.label)}</a>
+          <div class="hero-copy-text">
+            <p class="eyebrow">${star()} ${esc(banner.eyebrow)}</p>
+            <h1>${esc(banner.title)}</h1>
+            <p class="lead">${esc(banner.lead)}</p>
+            ${banner.kind === "prayer" ? `<div class="hero-times" data-hero-times></div>` : ""}
+            <div class="hero-actions">
+              <a class="btn btn-white" href="${esc(banner.primary.href)}">${esc(banner.primary.label)}</a>
+              <a class="btn btn-white-outline" href="${esc(banner.secondary.href)}">${esc(banner.secondary.label)}</a>
+            </div>
           </div>
+          ${banner.vector === "prayer" ? `<div class="prayer-art">${prayerScene()}</div>` : ""}
         </div>`).join("")}
         <div class="hero-controls">
           <button class="icon-btn light" type="button" data-hero="prev" aria-label="Previous slide">${icon("arrow")}</button>

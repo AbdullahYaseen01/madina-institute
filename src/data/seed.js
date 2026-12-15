@@ -1,5 +1,5 @@
 export const seed = {
-  version: 4,
+  version: 5,
   settings: {
     siteName: "Madina Institute",
     tagline: "Compassion. Education. Illumination.",
@@ -86,8 +86,7 @@ export const seed = {
       eyebrow: "Prayer times",
       title: "Today's salah in Oakville",
       lead: "Fajr, Dhuhr, Asr, Maghrib and Isha for the Oakville centre.",
-      image: "/images/gathering.jpg",
-      alt: "Prayer rows prepared in a hall photograph published by Madina Institute.",
+      vector: "prayer",
       primary: { label: "Full schedule", href: "/prayer-times" },
       secondary: { label: "Plan your visit", href: "/location" },
     },

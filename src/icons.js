@@ -55,3 +55,51 @@ export function star() {
   return `<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/><rect x="6" y="6" width="12" height="12"/></svg>`;
 }
 
+export function prayerBackdrop() {
+  return `<svg class="prayer-backdrop" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="prayer-sky" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0b2344"/>
+        <stop offset=".55" stop-color="#1857a7"/>
+        <stop offset="1" stop-color="#0e3168"/>
+      </linearGradient>
+      <pattern id="prayer-geo" width="72" height="72" patternUnits="userSpaceOnUse">
+        <path d="M36 10l3.2 8.2 8.6 2.4-8.6 2.4L36 31.2l-3.2-8.2-8.6-2.4 8.6-2.4z" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1"/>
+        <circle cx="36" cy="36" r="10" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="1440" height="800" fill="url(#prayer-sky)"/>
+    <rect width="1440" height="800" fill="url(#prayer-geo)"/>
+    <circle cx="1140" cy="390" r="250" fill="#fff" fill-opacity=".05"/>
+    <circle cx="1140" cy="390" r="168" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+  </svg>`;
+}
+
+export function prayerScene() {
+  return `<svg class="prayer-scene" viewBox="0 0 480 460" role="img" aria-label="Vector drawing of a mosque under a crescent and star">
+    <title>Vector drawing of a mosque under a crescent and star</title>
+    <circle cx="240" cy="236" r="176" fill="#fff" fill-opacity=".06"/>
+    <circle cx="240" cy="236" r="132" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/>
+    <path d="M392 86c-18 6-30 26-26 46 3 16 16 28 32 30-26 12-58-4-60-36-2-28 22-50 54-40z" fill="#f3e2a4"/>
+    <path d="M408 70l2.4 7.4 7.6 1.8-7.6 1.8-2.4 7.4-2.4-7.4-7.6-1.8 7.6-1.8z" fill="#fff"/>
+    <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M64 386h352"/>
+      <path d="M96 386V228h26v158"/>
+      <path d="M96 228l13-34 13 34"/>
+      <path d="M109 184v-18M102 166h14"/>
+      <path d="M358 386V228h26v158"/>
+      <path d="M358 228l13-34 13 34"/>
+      <path d="M371 184v-18M364 166h14"/>
+      <path d="M140 386V262h200v124"/>
+      <path d="M140 262c36-92 164-92 200 0"/>
+      <path d="M240 168v-26M226 142h28"/>
+      <path d="M206 386v-52c0-20 68-20 68 0v52"/>
+      <path d="M166 312v-10c0-12 22-12 22 0v10M292 312v-10c0-12 22-12 22 0v10"/>
+      <path d="M166 338h22M292 338h22"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.4">
+      <path d="M48 96l7 7-7 7-7-7zM430 286l6 6-6 6-6-6zM78 300l5 5-5 5-5-5z"/>
+    </g>
+  </svg>`;
+}
+
