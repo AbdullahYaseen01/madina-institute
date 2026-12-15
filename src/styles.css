@@ -297,27 +297,19 @@ h3 { font-size: var(--h3); line-height: 1.25; }
   transition: transform .28s ease, box-shadow .28s ease;
 }
 .program-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-float); }
-.arch { container-type: inline-size; background: var(--mist); }
-.program-photo {
-  background: var(--mist); aspect-ratio: 4 / 5; overflow: hidden;
-  border-bottom-left-radius: 12px; border-bottom-right-radius: 12px;
-  border-top-left-radius: 50cqw; border-top-right-radius: 50cqw;
-}
+.arch { container-type: inline-size; background: var(--white); padding: 16px 16px 0; }
 .program-photo,
 .program-photo.contain {
-  display: flex; align-items: center; justify-content: center;
-  padding: 22% 6% 0;
+  display: block; aspect-ratio: 4 / 5; padding: 0; overflow: hidden; background: var(--mist);
+  border-radius: 50cqw 50cqw 12px 12px;
 }
-.program-photo.contain {
-  background: radial-gradient(120% 70% at 50% 0%, var(--tint) 0%, var(--white) 62%);
-}
-.program-card:has(.contain) .arch { background: var(--white); }
 .program-photo img,
 .program-photo.contain img {
-  width: 100%; height: 100%; min-width: 0; min-height: 0;
-  object-fit: contain; object-position: center;
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  transition: transform .45s ease;
 }
-.card > img,
+.program-card:hover .program-photo img { transform: scale(1.04); }.card > img,
 .split > img {
   display: block; width: 100%; max-height: 460px; height: auto; margin-inline: auto;
   object-fit: contain; object-position: center center;
