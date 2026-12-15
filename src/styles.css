@@ -198,23 +198,24 @@ h3 { font-size: var(--h3); line-height: 1.25; }
 
 .hero-block { position: relative; }
 .hero { position: relative; color: var(--white); background: var(--navy); isolation: isolate; overflow: hidden; }
-.hero-slide { position: absolute; inset: 0; opacity: 0; z-index: -2; }
-.hero-slide.is-on { opacity: 1; }
-.hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-shade {
   position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(9,33,69,.96) 0%, rgba(9,33,69,.9) 38%, rgba(9,33,69,.55) 68%, rgba(9,33,69,.28) 100%);
+  background: linear-gradient(180deg, rgba(255,255,255,.04), transparent 40%);
 }
 .hero-pattern { position: absolute; inset: 0; z-index: -1; opacity: .45; pointer-events: none; }
-.hero-inner { position: relative; z-index: 1; padding: 40px 0 32px; display: grid; gap: 24px; }
+.hero-inner { position: relative; z-index: 1; padding: 36px 0 28px; display: grid; gap: 24px; align-items: center; }
 .hero-stage { position: relative; z-index: 1; }
+.hero-gallery {
+  position: relative; min-height: 240px; isolation: isolate;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 28px;
+}
+.hero-slide { position: absolute; inset: 0; opacity: 0; z-index: 0; display: grid; place-items: center; pointer-events: none; }
+.hero-gallery .hero-slide { z-index: 0; }
+.hero-slide.is-on { opacity: 1; }
+.hero-art { width: 92%; height: 92%; }
 .hero h1, .hero .lead, .hero .eyebrow { color: var(--white); }
 .hero .lead { color: rgba(255,255,255,.92); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.hero-times { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin-top: 20px; }
-.hero-time { background: rgba(255,255,255,.12); border-radius: 14px; padding: 10px 6px; text-align: center; }
-.hero-time span { display: block; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.hero-time strong { font-size: 16px; }
 .hero-controls { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
 .dashes { display: flex; gap: 8px; }
 .dash { width: 28px; height: 4px; border: 0; border-radius: 4px; background: rgba(255,255,255,.45); padding: 0; }
@@ -548,7 +549,7 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 10
 #toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
 .empty { padding: 24px; background: var(--white); border-radius: var(--radius-xl); }
 
-.prayer-slot { position: relative; z-index: 2; margin-top: 20px; }
+.prayer-slot { position: relative; z-index: 2; }
 @media (min-width: 640px) {
   .wrap { width: min(var(--max), calc(100% - 48px)); }
   .quick-links { grid-template-columns: 1fr 1fr; }
@@ -572,14 +573,12 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 10
   }
   .nav-item:hover .nav-sub, .nav-item:focus-within .nav-sub, .nav-item.is-open .nav-sub { display: grid; }
   .submenu-btn { display: none; }
-  .hero { min-height: 720px; }
   .page-hero { min-height: 480px; padding: 112px 0 80px; }
-  .hero-stage { min-height: 640px; display: flex; flex-direction: column; justify-content: center; padding: 48px 420px 88px 0; }
-  .prayer-slot {
-    position: absolute; z-index: 3; top: 64px; width: 380px; margin: 0;
-    right: max(3.5%, calc((100% - 1440px) / 2));
-  }
-  .quick-links { grid-template-columns: repeat(4, 1fr); margin-top: -48px; }
+  .hero-inner { grid-template-columns: minmax(0, 1.15fr) minmax(200px, .72fr) 340px; gap: 28px; padding: 56px 0 64px; align-items: start; }
+  .hero-stage { display: flex; flex-direction: column; justify-content: center; min-height: 420px; }
+  .hero-gallery { min-height: 420px; align-self: stretch; }
+  .prayer-slot { position: relative; top: auto; right: auto; width: auto; margin: 0; }
+  .quick-links { grid-template-columns: repeat(4, 1fr); margin-top: 28px; }
   .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; }
   .campaign { grid-template-columns: 1.1fr .9fr; }
   .footer-grid { grid-template-columns: 1.3fr repeat(3, 1fr); }
