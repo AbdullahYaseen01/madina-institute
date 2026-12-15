@@ -72,7 +72,7 @@ function navItem(item, path) {
   const on = current(path, item.href);
   return `<div class="nav-item">
     <a class="nav-link" href="${item.href}" ${on ? 'aria-current="page"' : ""}>${esc(item.label)}</a>
-    <button class="submenu-btn" type="button" aria-expanded="false">${esc(item.label)} submenu ${icon("chevron")}</button>
+    <button class="submenu-btn" type="button" aria-expanded="false" aria-label="${esc(item.label)} submenu">${icon("chevron")}</button>
     <div class="nav-sub">${item.children.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join("")}</div>
   </div>`;
 }
