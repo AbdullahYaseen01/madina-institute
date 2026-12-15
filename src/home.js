@@ -1,15 +1,11 @@
 import { esc, campaignMath, cad } from "./util.js";
 import { icon, mark, star } from "./icons.js";
-import { badgeParts, eventStatus, formatEventWhen } from "./schedule.js";
+import { badgeParts, formatEventWhen } from "./schedule.js";
 
 export function renderHome(state) {
   const programs = state.programs.filter((item) =>
     ["sunday-school", "foundational-islamic-studies", "quran-academy"].includes(item.slug)
   );
-  const events = state.events
-    .filter((event) => eventStatus(event) === "upcoming")
-    .sort((a, b) => badgeParts(a).when - badgeParts(b).when)
-    .slice(0, 4);
   const math = campaignMath(state.campaign);
   return `<div class="hero-block"><section class="hero" aria-roledescription="carousel" aria-label="Highlights">
     <div class="hero-shade"></div>
@@ -43,10 +39,10 @@ export function renderHome(state) {
   </div></div>
   <div class="wrap">
     <nav class="quick-links" aria-label="Quick links">
-      <a href="/programs">${mark("learn")}<span><h2>Learn</h2><p>Educational programs for all ages</p></span></a>
-      <a href="/events">${mark("people")}<span><h2>Participate</h2><p>Join events and community activities</p></span></a>
-      <a href="/donate">${mark("give")}<span><h2>Give</h2><p>Support our programs and community services</p></span></a>
-      <a href="/volunteer">${mark("volunteer")}<span><h2>Volunteer</h2><p>Make a difference in our community</p></span></a>
+      <a href="/programs">${mark("learn")}<span><h2>Learn</h2><p>Educational programs<br>for all ages</p></span></a>
+      <a href="/events">${mark("people")}<span><h2>Participate</h2><p>Join events and<br>community activities</p></span></a>
+      <a href="/donate">${mark("give")}<span><h2>Give</h2><p>Support our programs<br>and community services</p></span></a>
+      <a href="/volunteer">${mark("volunteer")}<span><h2>Volunteer</h2><p>Make a difference<br>in our community</p></span></a>
     </nav>
   </div>
   <section class="section bg-mist pattern quote-band">
@@ -62,23 +58,27 @@ export function renderHome(state) {
     <div class="wrap home-pair">
       <div class="home-col home-services">
         <div>
-          <p class="eyebrow">${star()} Care</p>
           <h2>Community Services</h2>
-          <p>Supporting individuals and families through meaningful programs and care.</p>
+          <p>Supporting individuals and families through meaningful<br>programs and care.</p>
         </div>
         <div class="svc-grid">${HOME_SERVICES.map(([slug, logo, label]) =>
           `<a class="svc-card" href="/services/${slug}">${mark(logo, 1.5)}<h3>${label}</h3></a>`
         ).join("")}</div>
-        <p><a class="more" href="/services">View all services ${icon("arrow")}</a></p>
+        <p><a class="more" href="/services">View All Services ${icon("arrow")}</a></p>
       </div>
       <div class="home-col home-events">
         <div>
-          <p class="eyebrow">${star()} Gather</p>
-          <h2>Upcoming events</h2>
-          <p>Schedules published on the current website. Weekly items show the next date.</p>
+          <div class="home-events-head">
+            <h2>Upcoming Events</h2>
+            <a href="/events">View All Events ${icon("arrow")}</a>
+          </div>
+          <p>Join us for community gatherings, educational talks<br>and special programs.</p>
         </div>
-        <div class="event-list">${events.map(eventRow).join("") || `<p class="empty">No upcoming events are listed.</p>`}</div>
-        <p><a class="more" href="/events">View all events ${icon("arrow")}</a></p>
+        <div class="home-event-list">${HOME_EVENTS.map(([month, day, title, text]) => `<a class="home-event" href="/events">
+          <span class="home-event-date"><span>${month}</span><strong>${day}</strong></span>
+          <span><h3>${title}</h3><p>${text}</p></span>
+          <span class="home-event-arrow">${icon("arrow")}</span>
+        </a>`).join("")}</div>
       </div>
     </div>
   </section>
@@ -129,6 +129,12 @@ export function programCard(program) {
     <span class="more">Learn more ${icon("arrow")}</span></div>
   </a>`;
 }
+
+const HOME_EVENTS = [
+  ["MAR", "22", "Community Iftar Gathering", "An evening of reflection, unity and community."],
+  ["APR", "05", "Islamic Lecture Series", "A weekly series on key topics in Islam."],
+  ["APR", "20", "Family Community Day", "Activities, learning and connection for all ages."],
+];
 
 const HOME_SERVICES = [
   ["nikah-marriage", "ring", "Nikah &amp;<br>Marriage"],
