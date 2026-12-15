@@ -1,9 +1,7 @@
-# Netlify settings for the Madina Institute site (plain HTML, no build step)
 [build]
-  publish = "."
-  command = ""
+  publish = "dist"
+  command = "npm run build"
 
-# Unknown links (e.g. /programs, /donate) open the home page instead of a 404
 [[redirects]]
   from = "/*"
   to = "/index.html"
