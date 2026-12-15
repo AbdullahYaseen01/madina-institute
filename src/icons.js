@@ -35,23 +35,22 @@ export function icon(name, cls = "icon") {
 }
 
 const marks = {
-  learn: ["0 0 60 60", `<path d="m2 22 28-12 28 12-28 11L2 22Zm10 5v16c10 7 26 7 36 0V27M55 23v15m0 0-2 4h4l-2-4Z"/>`],
-  people: ["0 0 60 60", `<circle cx="30" cy="18" r="8"/><path d="M16 47v-4c0-10 6-15 14-15s14 5 14 15v4"/><circle cx="12" cy="23" r="6"/><circle cx="48" cy="23" r="6"/><path d="M2 44v-3c0-8 4-12 10-12l5 1M58 44v-3c0-8-4-12-10-12l-5 1"/>`],
-  give: ["0 0 60 60", `<path d="M21 10c4-6 10-3 11 0 3-6 13-5 13 2 0 6-7 11-12 15-5-4-16-10-12-17ZM5 39l10-7c4-3 9-1 13 1h10c7 0 8 8 1 8H23m18-2 10-8c6-4 9 2 5 6L42 48c-4 4-8 4-14 3l-13-2-12 2"/>`],
-  volunteer: ["0 0 60 60", `<path d="M29 14c-9-14-24-8-24 3 0 8 11 19 24 30 15-12 26-24 26-32 0-11-16-16-25-4L19 23c-2 5 2 8 7 5l9-7 12 12m-16-7 11 10c4 4 0 8-4 5l-9-8m-3 3 9 8c3 4-1 7-5 4l-8-7m-3 2 7 6c3 4-2 7-6 3L9 40M7 18l11-2"/>`],
-  food: ["0 0 48 48", `<path d="M5 15h38v9H5V15Zm3 9v20h32V24M17 15v-5c0-5 14-5 14 0v5M4 16h40M21 24v6h6v-6"/>`],
-  ring: ["0 0 48 48", `<circle cx="24" cy="30" r="15"/><path d="m21 15-4-7 4-3 3 2 3-2 4 3-4 7"/>`],
-  counselling: ["0 0 48 48", `<circle cx="24" cy="10" r="5"/><circle cx="9" cy="14" r="4"/><circle cx="39" cy="14" r="4"/><path d="M14 39V28c0-7 5-11 10-11s10 4 10 11v11H14ZM3 35V25c0-5 3-8 7-8l5 2m-3 16H3m42 0V25c0-5-3-8-7-8l-5 2m3 16h9"/>`],
-  "new-muslim": ["0 0 48 48", `<path d="M23 20c-12-1-14-6-13-10 9 0 13 4 13 10Zm0 0c12-1 14-6 13-10-9 0-13 4-13 10Zm0-4c-8-6-6-12 0-15 6 3 8 9 0 15ZM4 35l9-7h12c6 0 6 7 0 7H15m14-1 9-7c6-4 9 2 4 6L29 44l-15-2-12 2"/>`],
-  building: ["0 0 48 48", `<path d="m5 18 19-12 19 12M7 18h34v25H7V18Zm14 25V32h7v11M13 23v3m10-3v3m11-3v3M13 33v3m22-3v3M12 17h24"/>`],
-  mosque: ["0 0 48 48", `<path d="M5 44V26h38v18H5Zm3-18c-1-9 7-15 16-18 9 3 17 9 16 18M24 8V3M5 29V19m38 10V19M18 44V33c0-8 12-8 12 0v11"/>`],
+  learn: ["0 0 60 60", `<path d="m2 22 28-12 28 12-28 11L2 22Zm10 5v16c10 7 26 7 36 0V27M55 23v15m0 0-2 4h4l-2-4Z" stroke-width="2.5"/>`],
+  people: ["0 0 60 60", `<circle cx="30" cy="18" r="8"/><path d="M16 47v-4c0-10 6-15 14-15s14 5 14 15v4" stroke-width="2.5"/><circle cx="12" cy="23" r="6"/><circle cx="48" cy="23" r="6"/><path d="M2 44v-3c0-8 4-12 10-12l5 1M58 44v-3c0-8-4-12-10-12l-5 1" stroke-width="2.5"/>`],
+  give: ["0 0 60 60", `<path d="M21 10c4-6 10-3 11 0 3-6 13-5 13 2 0 6-7 11-12 15-5-4-16-10-12-17ZM5 39l10-7c4-3 9-1 13 1h10c7 0 8 8 1 8H23m18-2 10-8c6-4 9 2 5 6L42 48c-4 4-8 4-14 3l-13-2-12 2" stroke-width="2.5"/>`],
+  volunteer: ["0 0 60 60", `<path d="M29 14c-9-14-24-8-24 3 0 8 11 19 24 30 15-12 26-24 26-32 0-11-16-16-25-4L19 23c-2 5 2 8 7 5l9-7 12 12m-16-7 11 10c4 4 0 8-4 5l-9-8m-3 3 9 8c3 4-1 7-5 4l-8-7m-3 2 7 6c3 4-2 7-6 3L9 40M7 18l11-2" stroke-width="2.5"/>`],
+  food: ["0 0 48 48", `<path d="M5 15h38v9H5V15Zm3 9v20h32V24M17 15v-5c0-5 14-5 14 0v5M4 16h40M21 24v6h6v-6" stroke-width="2.5"/>`],
+  ring: ["0 0 48 48", `<circle cx="24" cy="30" r="15"/><path d="m21 15-4-7 4-3 3 2 3-2 4 3-4 7" stroke-width="2.5"/>`],
+  counselling: ["0 0 48 48", `<circle cx="24" cy="10" r="5"/><circle cx="9" cy="14" r="4"/><circle cx="39" cy="14" r="4"/><path d="M14 39V28c0-7 5-11 10-11s10 4 10 11v11H14ZM3 35V25c0-5 3-8 7-8l5 2m-3 16H3m42 0V25c0-5-3-8-7-8l-5 2m3 16h9" stroke-width="2.4"/>`],
+  "new-muslim": ["0 0 48 48", `<path d="M23 20c-12-1-14-6-13-10 9 0 13 4 13 10Zm0 0c12-1 14-6 13-10-9 0-13 4-13 10Zm0-4c-8-6-6-12 0-15 6 3 8 9 0 15ZM4 35l9-7h12c6 0 6 7 0 7H15m14-1 9-7c6-4 9 2 4 6L29 44l-15-2-12 2" stroke-width="2.3"/>`],
+  building: ["0 0 48 48", `<path d="m5 18 19-12 19 12M7 18h34v25H7V18Zm14 25V32h7v11M13 23v3m10-3v3m11-3v3M13 33v3m22-3v3M12 17h24" stroke-width="2.5"/>`],
+  mosque: ["0 0 48 48", `<path d="M5 44V26h38v18H5Zm3-18c-1-9 7-15 16-18 9 3 17 9 16 18M24 8V3M5 29V19m38 10V19M18 44V33c0-8 12-8 12 0v11" stroke-width="2.5"/>`],
 };
 
-export function mark(name) {
+export function mark(name, stroke = 1.3) {
   const [viewBox, body] = marks[name] || marks.learn;
-  return `<svg class="ql-mark" viewBox="${viewBox}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  return `<svg class="ql-mark" viewBox="${viewBox}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 }
-
 export function star() {
   return `<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/><rect x="6" y="6" width="12" height="12"/></svg>`;
 }

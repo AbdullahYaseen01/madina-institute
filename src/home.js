@@ -60,13 +60,15 @@ export function renderHome(state) {
   </section>
   <section class="section">
     <div class="wrap home-pair">
-      <div class="home-col">
+      <div class="home-col home-services">
         <div>
           <p class="eyebrow">${star()} Care</p>
-          <h2>Community services</h2>
-          <p>Supporting individuals and families through practical care.</p>
+          <h2>Community Services</h2>
+          <p>Supporting individuals and families through meaningful programs and care.</p>
         </div>
-        <div class="service-grid">${state.services.map((service) => serviceTile(service, true)).join("")}</div>
+        <div class="svc-grid">${HOME_SERVICES.map(([slug, logo, label]) =>
+          `<a class="svc-card" href="/services/${slug}">${mark(logo, 1.5)}<h3>${label}</h3></a>`
+        ).join("")}</div>
         <p><a class="more" href="/services">View all services ${icon("arrow")}</a></p>
       </div>
       <div class="home-col home-events">
@@ -128,14 +130,14 @@ export function programCard(program) {
   </a>`;
 }
 
-const SERVICE_MARKS = {
-  "food-bank": "food",
-  "nikah-marriage": "ring",
-  counselling: "counselling",
-  "new-muslim-support": "new-muslim",
-  "facility-rentals": "building",
-  "mosque-tours": "mosque",
-};
+const HOME_SERVICES = [
+  ["nikah-marriage", "ring", "Nikah &amp;<br>Marriage"],
+  ["counselling", "counselling", "Counselling<br>&amp; Support"],
+  ["new-muslim-support", "new-muslim", "New Muslim<br>Support"],
+  ["facility-rentals", "building", "Facility<br>Rentals"],
+  ["food-bank", "food", "Food Bank"],
+  ["mosque-tours", "mosque", "Mosque<br>Tours"],
+];
 
 const SERVICE_PHOTOS = {
   "food-bank": { src: "/images/food-bank.jpg", fit: "poster" },
@@ -146,13 +148,9 @@ const SERVICE_PHOTOS = {
   "mosque-tours": { src: "/images/gathering.jpg", fit: "hall" },
 };
 
-export function serviceTile(service, withMark = false) {
-  const title = `<h3>${esc(service.title)}</h3>`;
-  if (withMark === true) {
-    return `<a class="service-tile" href="/services/${esc(service.slug)}"><span class="service-mark">${mark(SERVICE_MARKS[service.slug] || "mosque")}</span>${title}</a>`;
-  }
+export function serviceTile(service) {
   const photo = SERVICE_PHOTOS[service.slug] || { src: "/images/gathering.jpg", fit: "cover" };
-  return `<a class="service-tile" href="/services/${esc(service.slug)}"><img class="${photo.fit}" src="${photo.src}" alt="">${title}</a>`;
+  return `<a class="service-tile" href="/services/${esc(service.slug)}"><img class="${photo.fit}" src="${photo.src}" alt=""><h3>${esc(service.title)}</h3></a>`;
 }
 
 export function eventRow(event) {
