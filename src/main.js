@@ -23,6 +23,8 @@ import {
 
 let heroTimer = null;
 let clockTimer = null;
+let rotorIndex = 0;
+let rotorTick = 0;
 let onVisibility = null;
 let pushScroll = false;
 
@@ -89,43 +91,74 @@ function bindPage(state) {
 function paintPrayer(state) {
   const card = document.getElementById("prayer-card");
   if (!card) return;
-  const hidden = localStorage.getItem("madina-prayer-hidden") === "1";
   const now = new Date();
   const next = nextPrayer(now, state.settings);
   const { times } = timesForInstant(now, state.settings);
-  card.innerHTML = `<div class="prayer-top">
-      <h2 id="prayer-heading">${icon("mosque")} Prayer times</h2>
-      <p class="prayer-date">${formatGregorian(now)} · ${formatHijri(now, state.settings.hijriOffset)} · Oakville, ON</p>
-      <div class="prayer-count"><span data-next-label>${label(next.name)} in</span><strong data-countdown>${countdown(next.at, now)}</strong></div>
-    </div>
-    <div class="prayer-fold${hidden ? " is-collapsed" : ""}" id="prayer-fold" ${hidden ? "aria-hidden=\"true\"" : ""}>
-      <div>
-        <div class="prayer-body">
-          <div class="prayer-pills">${PRAYERS.map((name) => `<div class="pill ${name === next.name ? "is-next" : ""}" data-prayer="${name}">
-            <span>${PRAYER_LABELS[name]}</span><strong>${formatTime(times[name])}</strong>
-          </div>`).join("")}</div>
-          <p class="prayer-sunrise">Sunrise ${formatTime(times.sunrise)}</p>
-        </div>
+  rotorIndex = Math.max(0, PRAYERS.indexOf(next.name));
+  rotorTick = 0;
+  card.innerHTML = `<div class="wrap prayer-banner-inner">
+      <div class="prayer-banner-copy">
+        <p class="eyebrow">${icon("mosque")} Oakville</p>
+        <h2 id="prayer-heading">Prayer times</h2>
+        <p class="prayer-date">${formatGregorian(now)} · ${formatHijri(now, state.settings.hijriOffset)}</p>
+        <p class="prayer-sunrise">Sunrise ${formatTime(times.sunrise)}</p>
+        <a class="btn btn-white" href="/prayer-times">Full schedule</a>
       </div>
-    </div>
-    <div class="prayer-actions">
-      <button type="button" class="prayer-toggle" data-prayer-toggle aria-expanded="${hidden ? "false" : "true"}" aria-controls="prayer-fold">${icon("chevron")}<span>${hidden ? "Show times" : "Hide times"}</span></button>
-      <a class="prayer-schedule" href="/prayer-times">Full schedule</a>
+      <div class="prayer-rotor">
+        <p class="sr" data-rotor-live></p>
+        <div class="prayer-rotor-face" data-rotor-face>
+          <p class="prayer-rotor-kicker" data-rotor-status>Next in</p>
+          <p class="prayer-rotor-name" data-rotor-name>${label(next.name)}</p>
+          <p class="prayer-rotor-time" data-rotor-time>${formatTime(next.at)}</p>
+          <p class="prayer-rotor-count"><strong data-countdown>${countdown(next.at, now)}</strong></p>
+        </div>
+        <div class="prayer-rotor-dots">${PRAYERS.map((name, index) => `<button type="button" data-rotor-dot="${index}" aria-label="Show ${PRAYER_LABELS[name]}"><span>${PRAYER_LABELS[name]}</span></button>`).join("")}</div>
+      </div>
     </div>`;
-  card.querySelector("[data-prayer-toggle]")?.addEventListener("click", () => {
-    localStorage.setItem("madina-prayer-hidden", hidden ? "0" : "1");
-    paintPrayer(getState());
-    document.querySelector("[data-prayer-toggle]")?.focus();
+  card.querySelectorAll("[data-rotor-dot]").forEach((dot) => {
+    dot.addEventListener("click", () => {
+      rotorIndex = Number(dot.dataset.rotorDot);
+      rotorTick = 0;
+      showRotor(getState(), new Date(), true);
+    });
   });
-  paintHeroTimes(state, times);
+  const pause = (on) => { card.dataset.rotorPause = on ? "1" : ""; };
+  card.addEventListener("mouseenter", () => pause(true));
+  card.addEventListener("mouseleave", () => pause(false));
+  card.addEventListener("focusin", () => pause(true));
+  card.addEventListener("focusout", () => pause(false));
+  showRotor(state, now, false);
 }
 
-function paintHeroTimes(state, times) {
-  const box = document.querySelector("[data-hero-times]");
-  if (!box) return;
-  const active = document.querySelector(".hero-copy:not([hidden]) [data-hero-times]") || box;
-  if (!active.childElementCount) {
-    active.innerHTML = PRAYERS.map((name) => `<div class="hero-time" data-hero-prayer="${name}"><span>${PRAYER_LABELS[name]}</span><strong>${formatTime(times[name])}</strong></div>`).join("");
+function showRotor(state, now, animate) {
+  const card = document.getElementById("prayer-card");
+  if (!card) return;
+  const next = nextPrayer(now, state.settings);
+  const { times } = timesForInstant(now, state.settings);
+  const name = PRAYERS[rotorIndex] || next.name;
+  const at = name === next.name ? next.at : times[name];
+  const ahead = at.getTime() > now.getTime();
+  const status = card.querySelector("[data-rotor-status]");
+  const count = card.querySelector("[data-countdown]");
+  const nameNode = card.querySelector("[data-rotor-name]");
+  const timeNode = card.querySelector("[data-rotor-time]");
+  if (nameNode) nameNode.textContent = label(name);
+  if (timeNode) timeNode.textContent = formatTime(at);
+  if (status) status.textContent = name === next.name ? "Next in" : ahead ? "In" : "Offered";
+  if (count) count.textContent = ahead ? countdown(at, now) : "";
+  card.querySelectorAll("[data-rotor-dot]").forEach((dot, index) => {
+    const on = index === rotorIndex;
+    dot.classList.toggle("is-on", on);
+    if (on) dot.setAttribute("aria-current", "true");
+    else dot.removeAttribute("aria-current");
+  });
+  const face = card.querySelector("[data-rotor-face]");
+  if (animate && face) {
+    face.classList.remove("is-in");
+    void face.offsetWidth;
+    face.classList.add("is-in");
+    const live = card.querySelector("[data-rotor-live]");
+    if (live) live.textContent = `${label(name)}, ${formatTime(at)}`;
   }
 }
 
@@ -136,12 +169,20 @@ function startClock() {
     if (!card) return;
     const now = new Date();
     const next = nextPrayer(now, state.settings);
-    const labelNode = card.querySelector("[data-next-label]");
-    const countNode = card.querySelector("[data-countdown]");
-    if (labelNode) labelNode.textContent = `${label(next.name)} in`;
-    if (countNode) countNode.textContent = countdown(next.at, now);
-    card.querySelectorAll("[data-prayer]").forEach((pill) => pill.classList.toggle("is-next", pill.dataset.prayer === next.name));
-    if (next.at.getTime() - now.getTime() < 0) paintPrayer(state);
+    if (next.at.getTime() <= now.getTime()) {
+      paintPrayer(state);
+      return;
+    }
+    let turned = false;
+    if (!prefersReducedMotion() && card.dataset.rotorPause !== "1") {
+      rotorTick += 1;
+      if (rotorTick >= 4) {
+        rotorTick = 0;
+        rotorIndex = (rotorIndex + 1) % PRAYERS.length;
+        turned = true;
+      }
+    }
+    showRotor(state, now, turned);
   }, 1000);
 }
 
@@ -163,7 +204,6 @@ function startHero() {
       copy.hidden = Number(copy.dataset.copy) !== index;
     });
     document.querySelectorAll("[data-hero-dot]").forEach((dot) => dot.classList.toggle("is-on", Number(dot.dataset.heroDot) === index));
-    paintPrayer(getState());
   };
   const sync = () => {
     clearInterval(heroTimer);
