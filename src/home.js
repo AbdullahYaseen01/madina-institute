@@ -1,5 +1,5 @@
 import { esc, campaignMath, cad } from "./util.js";
-import { icon, star } from "./icons.js";
+import { icon, mark, star } from "./icons.js";
 import { badgeParts, eventStatus, formatEventWhen } from "./schedule.js";
 
 export function renderHome(state) {
@@ -41,21 +41,13 @@ export function renderHome(state) {
   <div class="wrap prayer-slot">
     <aside class="prayer-card" id="prayer-card" aria-labelledby="prayer-heading"></aside>
   </div></div>
-  <div class="wrap">
-    <nav class="quick-links" aria-label="Quick links">
-      <a href="/programs"><img class="ql-photo" src="/images/community.jpg" alt=""><span><h2>Learn</h2><p>Educational programs for all ages</p></span></a>
-      <a href="/events"><img class="ql-photo" src="/images/gathering.jpg" alt=""><span><h2>Participate</h2><p>Join events and community activities</p></span></a>
-      <a href="/donate"><img class="ql-photo" src="/images/outdoor-sign.png" alt=""><span><h2>Give</h2><p>Support our programs and services</p></span></a>
-      <a href="/volunteer"><img class="ql-photo poster" src="/images/food-bank.jpg" alt=""><span><h2>Volunteer</h2><p>Make a difference in our community</p></span></a>
-    </nav>
-  </div>
-  <section class="section pattern bg-mist" aria-labelledby="programs-heading">
+  <section class="section bg-mist pattern quote-band">
     <div class="wrap">
-      <div class="section-head">
-        <div><p class="eyebrow">${star()} Programs</p><h2 id="programs-heading">Our educational programs</h2><p>Programs to deepen faith, build knowledge and strengthen our community.</p></div>
-        <a class="more" href="/programs">View all programs ${icon("arrow")}</a>
-      </div>
-      <div class="program-grid four">${programs.map(programCard).join("")}</div>
+      <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <figure>
+        <blockquote>“${esc(state.quote.text)}”</blockquote>
+        <figcaption>${esc(state.quote.source)}</figcaption>
+      </figure>
     </div>
   </section>
   <section class="section">
@@ -74,6 +66,23 @@ export function renderHome(state) {
       </div>
     </div>
   </section>
+  <section class="section pattern bg-mist" aria-labelledby="programs-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">${star()} Programs</p><h2 id="programs-heading">Our educational programs</h2><p>Programs to deepen faith, build knowledge and strengthen our community.</p></div>
+        <a class="more" href="/programs">View all programs ${icon("arrow")}</a>
+      </div>
+      <div class="program-grid four">${programs.map(programCard).join("")}</div>
+    </div>
+  </section>
+  <div class="wrap">
+    <nav class="quick-links" aria-label="Quick links">
+      <a href="/programs">${mark("learn")}<span><h2>Learn</h2><p>Educational programs for all ages</p></span></a>
+      <a href="/events">${mark("people")}<span><h2>Participate</h2><p>Join events and community activities</p></span></a>
+      <a href="/donate">${mark("give")}<span><h2>Give</h2><p>Support our programs and services</p></span></a>
+      <a href="/volunteer">${mark("volunteer")}<span><h2>Volunteer</h2><p>Make a difference in our community</p></span></a>
+    </nav>
+  </div>
   <section class="section bg-navy pattern" aria-labelledby="campaign-heading">
     <div class="wrap campaign">
       <div>
@@ -94,15 +103,7 @@ export function renderHome(state) {
       </div>
     </div>
   </section>
-  <section class="section bg-mist pattern quote-band">
-    <div class="wrap">
-      <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-      <figure>
-        <blockquote>“${esc(state.quote.text)}”</blockquote>
-        <figcaption>${esc(state.quote.source)}</figcaption>
-      </figure>
-    </div>
-  </section>`;
+`;
 }
 
 export function posterFrame(program, contain = program.fit === "contain") {

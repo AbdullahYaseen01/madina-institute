@@ -34,6 +34,17 @@ export function icon(name, cls = "icon") {
   return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 }
 
+const marks = {
+  learn: `<path d="m2 22 28-12 28 12-28 11L2 22Zm10 5v16c10 7 26 7 36 0V27M55 23v15m0 0-2 4h4l-2-4Z"/>`,
+  people: `<circle cx="30" cy="18" r="8"/><path d="M16 47v-4c0-10 6-15 14-15s14 5 14 15v4"/><circle cx="12" cy="23" r="6"/><circle cx="48" cy="23" r="6"/><path d="M2 44v-3c0-8 4-12 10-12l5 1M58 44v-3c0-8-4-12-10-12l-5 1"/>`,
+  give: `<path d="M21 10c4-6 10-3 11 0 3-6 13-5 13 2 0 6-7 11-12 15-5-4-16-10-12-17ZM5 39l10-7c4-3 9-1 13 1h10c7 0 8 8 1 8H23m18-2 10-8c6-4 9 2 5 6L42 48c-4 4-8 4-14 3l-13-2-12 2"/>`,
+  volunteer: `<path d="M29 14c-9-14-24-8-24 3 0 8 11 19 24 30 15-12 26-24 26-32 0-11-16-16-25-4L19 23c-2 5 2 8 7 5l9-7 12 12m-16-7 11 10c4 4 0 8-4 5l-9-8m-3 3 9 8c3 4-1 7-5 4l-8-7m-3 2 7 6c3 4-2 7-6 3L9 40M7 18l11-2"/>`,
+};
+
+export function mark(name) {
+  return `<svg class="ql-mark" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${marks[name] || marks.learn}</svg>`;
+}
+
 export function star() {
   return `<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/><rect x="6" y="6" width="12" height="12"/></svg>`;
 }
