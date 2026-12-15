@@ -20,6 +20,7 @@ const paths = {
   play: "M8 5l12 7-12 7z",
   pause: "M7 5h3v14H7z M14 5h3v14h-3z",
   chat: "M5 16.5V6h14v8H8z",
+  send: "M4 12L20 4l-6 16-2.2-6.2z",
   clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v6l4 2",
   up: "M6 14l6-6 6 6",
   whatsapp: "M6 18.5l.8-2.8A7.5 7.5 0 1 1 9 17z",
@@ -34,8 +35,3 @@ export function star() {
   return `<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/><rect x="6" y="6" width="12" height="12"/></svg>`;
 }
 
-export function skyline() {
-  return `<svg class="skyline" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="currentColor" d="M0 110h1440V78H0z M40 78c20 0 28-22 40-22s20 22 40 22 28-30 48-30 28 30 48 30 18-16 36-16 18 16 36 16V110H40z M360 78V40h8v-16h6v16h8v38h-8v-8h-6v8z M520 78c30 0 40-36 70-36s40 36 70 36v32H520z M760 78V28h10v-18l8 8 8-8v18h10v50h-10v-10h-16v10z M980 78c18 0 26-24 40-24s22 24 40 24 26-28 44-28 26 28 44 28v32H980z M1220 78V46h7v-14h5v14h7v32h-6V66h-7v12z"/>
-  </svg>`;
-}

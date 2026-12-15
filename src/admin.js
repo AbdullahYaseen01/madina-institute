@@ -4,32 +4,55 @@ import { demoEntered, enterDemo, getState, update, resetDemo } from "./store.js"
 import { cad, campaignMath } from "./util.js";
 import { toast } from "./util.js";
 
-const LINKS = [
-  ["overview", "Overview"],
-  ["banners", "Banners"],
-  ["programs", "Programs"],
-  ["events", "Events"],
-  ["announcement", "Announcement"],
-  ["campaign", "Campaign"],
-  ["prayer", "Prayer"],
-  ["settings", "Settings"],
-  ["forms", "Forms"],
-  ["submissions", "Submissions"],
-  ["chat", "Chat review"],
-  ["notes", "Integration notes"],
+const CMS_PIN = "7878";
+
+const GROUPS = [
+  ["Content", [
+    ["overview", "Overview"],
+    ["banners", "Homepage banners"],
+    ["programs", "Programs"],
+    ["events", "Events"],
+    ["announcement", "Announcement"],
+  ]],
+  ["Masjid", [
+    ["campaign", "Campaign"],
+    ["prayer", "Prayer times"],
+    ["settings", "Site settings"],
+  ]],
+  ["Messages", [
+    ["forms", "Forms"],
+    ["submissions", "Submissions"],
+    ["chat", "Chat review"],
+    ["notes", "Notes"],
+  ]],
 ];
 
 export function renderAdmin(path, state) {
-  if (!demoEntered()) {
-    return `<section class="page-hero"><div class="wrap"><p class="eyebrow">CMS Demo</p><h1>Enter the demonstration</h1><p class="lead">There is no account and no password. Changes stay in this browser.</p><p style="margin-top:20px"><button class="btn" type="button" id="enter-demo">Enter Demo</button></p></div></section>`;
-  }
+  if (!demoEntered()) return pinGate();
   const section = path.split("/")[2] || "overview";
   const formSlug = path.split("/")[3];
-  return `<div class="admin-banner"><div class="wrap"><p>CMS Demo. Edits are saved only in this browser. They are not shared and they are not secure authentication.</p></div></div>
+  return `<div class="admin-banner"><div class="wrap"><p>CMS is open in this browser tab. Changes stay on this device and are not published to the live site.</p></div></div>
   <section class="section"><div class="wrap admin">
-    <nav class="admin-nav" aria-label="CMS sections">${LINKS.map(([id, label]) => `<a href="/admin/${id}" ${section === id ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
-    ${body(section, state, formSlug)}
-    <p><button class="btn btn-outline" type="button" id="reset-demo">Reset demo data</button></p>
+    <aside class="cms-side">
+      <p class="eyebrow">Madina CMS</p>
+      <nav aria-label="CMS sections">${GROUPS.map(([name, links]) => `<div class="cms-group"><h2>${name}</h2>${links.map(([id, label]) => `<a href="/admin/${id}" ${section === id ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</div>`).join("")}</nav>
+      <button class="btn btn-outline" type="button" id="reset-demo">Reset demo data</button>
+    </aside>
+    <div class="cms-main">${body(section, state, formSlug)}</div>
+  </div></section>`;
+}
+
+function pinGate() {
+  const boxes = [1, 2, 3, 4].map((n) => `<input class="pin-box" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="PIN digit ${n}" required>`).join("");
+  return `<section class="section"><div class="wrap pin-wrap">
+    <form class="card pin-card" id="pin-form">
+      <p class="eyebrow">Madina CMS</p>
+      <h1>Enter the 4-digit PIN</h1>
+      <p>The CMS stays locked until the PIN is entered. Share the link and the PIN only with people who should edit the demo.</p>
+      <div class="pin-boxes">${boxes}</div>
+      <p class="err" id="pin-error" hidden>That PIN is not correct.</p>
+      <button class="btn" type="submit">Open CMS</button>
+    </form>
   </div></section>`;
 }
 
@@ -50,10 +73,15 @@ function body(section, state, formSlug) {
 
 function overview(state) {
   const math = campaignMath(state.campaign);
-  return `<div class="card-grid"><article class="card"><h2>Programs</h2><p>${state.programs.length} published</p></article>
-    <article class="card"><h2>Events</h2><p>${state.events.length} entries</p></article>
-    <article class="card"><h2>Campaign remaining</h2><p>${cad(math.remaining)}</p></article></div>
-    <p>Use the sections above to edit banners, schedules, the campaign and prayer settings. Reset returns the original seed.</p>`;
+  return `<div class="cms-cards">
+    <a class="card" href="/admin/programs"><h2>Programs</h2><p>${state.programs.length} published</p></a>
+    <a class="card" href="/admin/events"><h2>Events</h2><p>${state.events.length} entries</p></a>
+    <a class="card" href="/admin/campaign"><h2>Campaign remaining</h2><p>${cad(math.remaining)}</p></a>
+    <a class="card" href="/admin/banners"><h2>Homepage banners</h2><p>${state.banners.length} slides</p></a>
+    <a class="card" href="/admin/forms"><h2>Forms</h2><p>${state.forms.length} builders</p></a>
+    <a class="card" href="/admin/submissions"><h2>Submissions</h2><p>${state.submissions.length} samples</p></a>
+  </div>
+  <p>Pick a section on the left. Saving updates this browser only. Reset puts the original demo content back.</p>`;
 }
 
 function banners(state) {
@@ -193,10 +221,40 @@ function notes() {
 }
 
 export function bindAdmin(root) {
-  root.querySelector("#enter-demo")?.addEventListener("click", () => {
-    enterDemo();
-    window.dispatchEvent(new Event("madina-render"));
-  });
+  const pinForm = root.querySelector("#pin-form");
+  if (pinForm) {
+    const boxes = [...pinForm.querySelectorAll(".pin-box")];
+    boxes.forEach((input, index) => {
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/\D/g, "").slice(-1);
+        if (input.value && boxes[index + 1]) boxes[index + 1].focus();
+      });
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Backspace" && !input.value && boxes[index - 1]) boxes[index - 1].focus();
+      });
+      input.addEventListener("paste", (event) => {
+        const text = (event.clipboardData?.getData("text") || "").replace(/\D/g, "").slice(0, 4);
+        if (!text) return;
+        event.preventDefault();
+        [...text].forEach((char, i) => { if (boxes[i]) boxes[i].value = char; });
+        boxes[Math.min(text.length, boxes.length) - 1].focus();
+      });
+    });
+    pinForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const entered = boxes.map((input) => input.value).join("");
+      if (entered === CMS_PIN) {
+        enterDemo();
+        window.dispatchEvent(new Event("madina-render"));
+        return;
+      }
+      const error = pinForm.querySelector("#pin-error");
+      if (error) error.hidden = false;
+      boxes.forEach((input) => { input.value = ""; });
+      boxes[0]?.focus();
+    });
+    boxes[0]?.focus();
+  }
   root.querySelector("#reset-demo")?.addEventListener("click", () => {
     resetDemo();
     toast("Demo data reset in this browser.");

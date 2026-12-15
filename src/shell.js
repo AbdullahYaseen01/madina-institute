@@ -1,6 +1,6 @@
 import { getState } from "./store.js";
 import { esc, safeHref, trapFocus } from "./util.js";
-import { icon, skyline } from "./icons.js";
+import { icon } from "./icons.js";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -104,8 +104,7 @@ function footer(settings) {
       <p style="margin-top:12px"><a class="btn btn-white-outline btn-small" href="${safeHref(settings.whatsapp)}" target="_blank" rel="noopener noreferrer">${icon("whatsapp")} WhatsApp</a></p>
     </div>
   </div>
-  ${skyline()}
-  <div class="basebar"><div class="wrap basebar-inner"><p>© ${new Date().getFullYear()} Madina Institute</p><a href="/admin">CMS Demo</a><button type="button" id="to-top">Back to top</button></div></div>`;
+  <div class="basebar"><div class="wrap basebar-inner"><p>© ${new Date().getFullYear()} Madina Institute</p><a href="/admin">Open CMS</a><button type="button" id="to-top">Back to top</button></div></div>`;
 }
 
 let detachChrome = () => {};

@@ -51,9 +51,11 @@ export function resetDemo() {
   listeners.forEach((fn) => fn());
 }
 
+const PIN_KEY = "madina-cms-pin";
+
 export function demoEntered() {
   try {
-    return sessionStorage.getItem("madina-demo-entered") === "1";
+    return sessionStorage.getItem(PIN_KEY) === "1";
   } catch {
     return false;
   }
@@ -61,8 +63,8 @@ export function demoEntered() {
 
 export function enterDemo() {
   try {
-    sessionStorage.setItem("madina-demo-entered", "1");
+    sessionStorage.setItem(PIN_KEY, "1");
   } catch {
-    /* session storage can be blocked; the demo still opens for this render */
+    /* session storage can be blocked; the gate still checks the PIN first */
   }
 }
