@@ -23,6 +23,7 @@ export function renderHome(state) {
           <p class="eyebrow">${star()} ${esc(banner.eyebrow)}</p>
           <h1>${esc(banner.title)}</h1>
           <p class="lead">${esc(banner.lead)}</p>
+          ${banner.kind === "prayer" ? `<div class="hero-times" data-hero-times></div>` : ""}
           <div class="hero-actions">
             <a class="btn btn-white" href="${esc(banner.primary.href)}">${esc(banner.primary.label)}</a>
             <a class="btn btn-white-outline" href="${esc(banner.secondary.href)}">${esc(banner.secondary.label)}</a>
@@ -37,8 +38,9 @@ export function renderHome(state) {
       </div>
     </div>
   </section>
-  <section class="prayer-banner" id="prayer-card" aria-labelledby="prayer-heading"></section>
-</div>
+  <div class="wrap prayer-slot">
+    <aside class="prayer-card" id="prayer-card" aria-labelledby="prayer-heading"></aside>
+  </div></div>
   <div class="wrap">
     <nav class="quick-links" aria-label="Quick links">
       <a href="/programs"><img class="ql-photo" src="/images/community.jpg" alt=""><span><h2>Learn</h2><p>Educational programs for all ages</p></span></a>
